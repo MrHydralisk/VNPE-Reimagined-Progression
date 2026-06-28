@@ -46,8 +46,7 @@
 		<constructionSkillPrerequisite>4</constructionSkillPrerequisite>
 		<modExtensions>
 			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
-				<customMeal>MealNutrientPasteDT</customMeal>
-				<storageCost>0.66667</storageCost>
+				<customMeal>MealNutrientPaste</customMeal>
 			</li>
 		</modExtensions>
 	</ThingDef>

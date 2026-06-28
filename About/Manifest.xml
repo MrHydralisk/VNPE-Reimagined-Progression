@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Manifest>
 	<identifier>MrHydralisk.VNPEReimaginedProgression</identifier>
-	<version>1.2.3.1</version>
+	<version>1.2.3.2</version>
 	<dependencies>
 		<li>VanillaExpanded.VNutrientE</li>
 	</dependencies>
@@ -13,6 +13,8 @@
 		<li>MrHydralisk.VOEAdditionalOutposts</li>
 		<li>MrHydralisk.UndergroundVault</li>
 		<li>MrHydralisk.AnomaliesExpected</li>
+		<li>MrHydralisk.ComplementaryOdyssey</li>
+		<li>MrHydralisk.LayeredAtmosphereOrbit</li>
 	</suggests>
 	<showCrossPromotions>true</showCrossPromotions>
 </Manifest>
