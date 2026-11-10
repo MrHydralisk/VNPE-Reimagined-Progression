@@ -104,7 +104,7 @@ namespace VNPEReimaginedProgression
             {
                 for (int i = 0; i < VNPERP.AdditionalGrind; i++)
                 {
-                    AccessTools.Method(typeof(Building_NutrientGrinder), "TryProducePaste").Invoke(__instance, Array.Empty<object>());
+                    __instance.TryProducePaste();
                 }
             }
         }

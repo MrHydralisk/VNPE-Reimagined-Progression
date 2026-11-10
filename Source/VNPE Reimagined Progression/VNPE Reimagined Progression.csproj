@@ -1,82 +1,72 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
-  <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{F0033B10-F4CE-47D8-BDC8-58CBE1653E87}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>VNPEReimaginedProgression</RootNamespace>
-    <AssemblyName>VNPE Reimagined Progression</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <Deterministic>true</Deterministic>
-    <TargetFrameworkProfile>
-    </TargetFrameworkProfile>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == '1.5|AnyCPU'">
-    <OutputPath>..\..\1.5\Assemblies\</OutputPath>
-    <DefineConstants>TRACE;v1_5</DefineConstants>
-    <Optimize>true</Optimize>
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <LangVersion>7.3</LangVersion>
-    <ErrorReport>prompt</ErrorReport>
-    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == '1.6|AnyCPU'">
-    <OutputPath>..\..\1.6\Assemblies\</OutputPath>
-    <DefineConstants>TRACE;v1_6</DefineConstants>
-    <Optimize>true</Optimize>
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <LangVersion>7.3</LangVersion>
-    <ErrorReport>prompt</ErrorReport>
-    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
-  </PropertyGroup>
-  <ItemGroup>
-    <Reference Include="0Harmony">
-      <HintPath>..\..\..\..\..\..\workshop\content\294100\2009463077\Current\Assemblies\0Harmony.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="PipeSystem">
-      <HintPath>..\..\..\..\..\..\workshop\content\294100\2023507013\1.6\Assemblies\PipeSystem.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
-    <Reference Include="VNPE">
-      <HintPath>..\..\..\..\..\..\workshop\content\294100\2920385763\1.6\Assemblies\VNPE.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Include="CompProperties\CompProperties_NutrientPasteFilter.cs" />
-    <Compile Include="Comp\CompNutrientPasteFilter.cs" />
-    <Compile Include="Thing\Building_NutrientPasteHungerSuppressor.cs" />
-    <Compile Include="CompProperties\HediffCompProperties_HungerSuppressionSeverityPerDay.cs" />
-    <Compile Include="Comp\HediffComp_HungerSuppressionSeverityPerDay.cs" />
-    <Compile Include="Comp\CompNutrientPasteProcessor.cs" />
-    <Compile Include="CompProperties\CompProperties_NutrientPasteProcessor.cs" />
-    <Compile Include="HarmonyPatches.cs" />
-    <Compile Include="Thing\Building_NutrientPasteFeedingTube.cs" />
-    <Compile Include="DefOf\HediffDefOfLocal.cs" />
-    <Compile Include="DefOf\JobDefOfLocal.cs" />
-    <Compile Include="JobDriver_TakeOutNutrientPasteProcessor.cs" />
-    <Compile Include="PlaceWorker_NutrientPasteFeedingTube.cs" />
-    <Compile Include="VNPERPDefModExtension.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="VNPERPUtility.cs" />
-    <Compile Include="Dialog_NutrientPasteProcessorSlider.cs" />
-    <Compile Include="WorkGiver_TakeOutNutrientPasteProcessor.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <PackageReference Include="Krafs.Rimworld.Ref">
-      <Version>1.6.4543</Version>
-    </PackageReference>
-  </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<OutputType>Library</OutputType>
+		<DebugType>embedded</DebugType>
+		<RootNamespace>VNPEReimaginedProgression</RootNamespace>
+		<AssemblyName>VNPE Reimagined Progression</AssemblyName>
+		<LangVersion>latest</LangVersion>
+		<Deterministic>true</Deterministic>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<GenerateDependencyFile>false</GenerateDependencyFile>
+		<CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>
+    
+		<Configurations>1.5;1.6;1.7</Configurations>
+    
+		<AssemblyTitle>VNPE Reimagined Progression</AssemblyTitle>
+		<Description/>
+		<Company>Hydra Digital Development</Company>
+		<Product>VNPE Reimagined Progression</Product>
+		<Copyright>Copyright © 2026</Copyright>
+		<Version>1.0.0</Version>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == '1.5'">
+		<OutputPath>..\..\1.5\Assemblies\</OutputPath>
+		<DefineConstants>TRACE;v1_5</DefineConstants>
+		<Optimize>true</Optimize>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == '1.6'">
+		<OutputPath>..\..\1.6\Assemblies\</OutputPath>
+		<DefineConstants>TRACE;v1_6</DefineConstants>
+		<Optimize>true</Optimize>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == '1.7'">
+		<OutputPath>..\..\1.7\Assemblies\</OutputPath>
+		<DefineConstants>TRACE;v1_6</DefineConstants>
+		<Optimize>true</Optimize>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Reference Include="UnityStubs">
+			<HintPath>..\..\..\..\UnityStubs.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Waylith">
+			<HintPath>..\..\..\..\Waylith.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="VNPE">
+			<HintPath>..\..\..\..\..\..\workshop\content\294100\2920385763\1.6\Assemblies\VNPE.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="PipeSystem">
+			<HintPath>..\..\..\..\..\..\workshop\content\294100\2023507013\1.7\Assemblies\PipeSystem.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Publicize Include="VNPE:VNPE.Building_NutrientGrinder.TryProducePaste"/>
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Krafs.Publicizer" Version="2.3.2" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" PrivateAssets="all"/>
+		<PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.4982-unstable"/>
+		<PackageReference Include="Lib.Harmony" Version="3.0.0-rc.2" IncludeAssets="compile" PrivateAssets="all"/>
+	</ItemGroup>
+
 </Project>
