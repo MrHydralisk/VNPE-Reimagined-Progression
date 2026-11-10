@@ -300,7 +300,7 @@ namespace VNPEReimaginedProgression
                     for (int j = 0; j < list.Count; j++)
                     {
                         Pawn pawn = list[j];
-                        if (!pawn.Position.AdjacentToCardinal(position) || !((double)pawn.needs.food.CurLevelPercentage <= 0.4))
+                        if (!pawn.Position.AdjacentToCardinal(position) || pawn.needs?.food == null || !(pawn.needs.food.CurLevelPercentage <= NutrientPasteMod_Settings.nutrientPasteDripperThreshold))
                         {
                             continue;
                         }

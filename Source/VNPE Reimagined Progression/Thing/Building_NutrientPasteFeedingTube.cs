@@ -46,6 +46,10 @@ namespace VNPEReimaginedProgression
                 for (int j = 0; j < list.Count; j++)
                 {
                     Pawn pawn = list[j];
+                    if (pawn.needs?.food == null || !(pawn.needs.food.CurLevelPercentage <= NutrientPasteMod_Settings.nutrientPasteDripperThreshold))
+                    {
+                        continue;
+                    }
                     IntVec3 bottom = new IntVec3();
                     switch (thing.Rotation.AsInt)
                     {
@@ -71,7 +75,7 @@ namespace VNPEReimaginedProgression
                                 break;
                             }
                     };
-                    if (!(pawn.Position == position || bottom == position) || !((double)pawn.needs.food.CurLevelPercentage <= 0.4))
+                    if (!(pawn.Position == position || bottom == position))
                     {
                         continue;
                     }
