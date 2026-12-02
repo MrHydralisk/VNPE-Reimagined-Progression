@@ -1,0 +1,1430 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+  
+	<DesignatorDropdownGroupDef>
+		<defName>VNPERP_NutrientPasteGrinder_SET</defName>
+	</DesignatorDropdownGroupDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteGrinder">
+		<defName>VNPERP_NutrientPasteGrinder1T</defName>
+		<label>improved nutrient paste grinder</label>
+		<description>An improved machine that synthesizes edible nutrient paste from organic feedstocks placed in adjacent hoppers. It consumes less ingredients and time than any other meal production method - but nobody likes eating nutrient paste. Accepts raw food, but not rough plant matter like hay. It does not actually dispense the nutrient paste, but it allows it to be pumped into vats and dispensers in the network. It can work with up to 2 inputs of food at the same time.</description>
+		<graphicData>
+			<texPath>Things/Building/Grinder/NutrientPasteGrinderT1</texPath>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>385</MaxHitPoints>
+			<WorkToBuild>3000</WorkToBuild>
+		</statBases>
+		<costList>
+			<Steel>150</Steel>
+			<ComponentIndustrial>3</ComponentIndustrial>
+		</costList>
+		<comps Inherit="False">
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>150</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>9</constructionSkillPrerequisite>
+		<researchPrerequisites Inherit="False">
+			<li>VNPERPNutrientPasteT1</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<AdditionalGrind>1</AdditionalGrind>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteGrinder">
+		<defName>VNPERP_NutrientPasteGrinder2T</defName>
+		<label>advanced nutrient paste grinder</label>
+		<description>An advanced machine that synthesizes edible nutrient paste from organic feedstocks placed in adjacent hoppers. It consumes less ingredients and time than any other meal production method - but nobody likes eating nutrient paste. Accepts raw food, but not rough plant matter like hay. It does not actually dispense the nutrient paste, but it allows it to be pumped into vats and dispensers in the network. It can work with up to 4 inputs of food at the same time.</description>
+		<graphicData>
+			<texPath>Things/Building/Grinder/NutrientPasteGrinderT2</texPath>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>455</MaxHitPoints>
+			<WorkToBuild>3600</WorkToBuild>
+		</statBases>
+		<costList>
+			<Steel>300</Steel>
+			<ComponentIndustrial>6</ComponentIndustrial>
+			<Plasteel>50</Plasteel>
+			<ComponentSpacer>1</ComponentSpacer>
+		</costList>
+		<comps Inherit="False">
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>200</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>12</constructionSkillPrerequisite>
+		<researchPrerequisites Inherit="False">
+			<li>VNPERPNutrientPasteT2</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<AdditionalGrind>3</AdditionalGrind>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteGrinder">
+		<defName>VNPERP_NutrientPasteGrinder3T</defName>
+		<label>high tech nutrient paste grinder</label>
+		<description>A high tech machine that synthesizes edible nutrient paste from organic feedstocks placed in adjacent hoppers. It consumes less ingredients and time than any other meal production method - but nobody likes eating nutrient paste. Accepts raw food, but not rough plant matter like hay. It does not actually dispense the nutrient paste, but it allows it to be pumped into vats and dispensers in the network. It can work with up to 8 inputs of food at the same time.</description>
+		<graphicData>
+			<texPath>Things/Building/Grinder/NutrientPasteGrinderT3</texPath>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>525</MaxHitPoints>
+			<WorkToBuild>4800</WorkToBuild>
+		</statBases>
+		<costList>
+			<Steel>600</Steel>
+			<ComponentIndustrial>10</ComponentIndustrial>
+			<Plasteel>150</Plasteel>
+			<ComponentSpacer>3</ComponentSpacer>
+		</costList>
+		<comps Inherit="False">
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>250</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>16</constructionSkillPrerequisite>
+		<researchPrerequisites Inherit="False">
+			<li>VNPERPNutrientPasteT3</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<AdditionalGrind>7</AdditionalGrind>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	
+  
+	<DesignatorDropdownGroupDef>
+		<defName>VNPERP_NutrientPasteGrinderCompact_SET</defName>
+	</DesignatorDropdownGroupDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteGrinder">
+		<defName>VNPERP_NutrientPasteGrinderCompact1T</defName>
+		<label>improved compact nutrient paste grinder</label>
+		<description>A compact version of improved machine that synthesizes edible nutrient paste from organic feedstocks placed in adjacent hoppers. It consumes less ingredients and time than any other meal production method - but nobody likes eating nutrient paste. Accepts raw food, but not rough plant matter like hay. It does not actually dispense the nutrient paste, but it allows it to be pumped into vats and dispensers in the network. It can work with 1 input of food at the same time.</description>
+		<graphicData>
+			<texPath>Things/Building/GrinderCompact/NutrientPasteGrinderCompactT1</texPath>
+		</graphicData>
+		<uiIconScale>0.66</uiIconScale>
+		<size>(2,2)</size>
+		<statBases>
+			<MaxHitPoints>250</MaxHitPoints>
+			<WorkToBuild>3600</WorkToBuild>
+		</statBases>
+		<costList>
+			<Steel>100</Steel>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<designatorDropdown>VNPERP_NutrientPasteGrinderCompact_SET</designatorDropdown>
+		<comps Inherit="False">
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>90</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>7</constructionSkillPrerequisite>
+		<researchPrerequisites Inherit="False">
+			<li>VNPERPNutrientPasteT1</li>
+			<li>VNPERPCompact</li>
+		</researchPrerequisites>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteGrinder">
+		<defName>VNPERP_NutrientPasteGrinderCompact2T</defName>
+		<label>advanced compact nutrient paste grinder</label>
+		<description>A compact version of advanced machine that synthesizes edible nutrient paste from organic feedstocks placed in adjacent hoppers. It consumes less ingredients and time than any other meal production method - but nobody likes eating nutrient paste. Accepts raw food, but not rough plant matter like hay. It does not actually dispense the nutrient paste, but it allows it to be pumped into vats and dispensers in the network. It can work with up to 2 inputs of food at the same time.</description>
+		<graphicData>
+			<texPath>Things/Building/GrinderCompact/NutrientPasteGrinderCompactT2</texPath>
+		</graphicData>
+		<uiIconScale>0.66</uiIconScale>
+		<size>(2,2)</size>
+		<statBases>
+			<MaxHitPoints>300</MaxHitPoints>
+			<WorkToBuild>4400</WorkToBuild>
+		</statBases>
+		<costList>
+			<Steel>200</Steel>
+			<ComponentIndustrial>4</ComponentIndustrial>
+			<Plasteel>35</Plasteel>
+			<ComponentSpacer>1</ComponentSpacer>
+		</costList>
+		<designatorDropdown>VNPERP_NutrientPasteGrinderCompact_SET</designatorDropdown>
+		<comps Inherit="False">
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>120</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+		<researchPrerequisites Inherit="False">
+			<li>VNPERPNutrientPasteT2</li>
+			<li>VNPERPCompact</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<AdditionalGrind>1</AdditionalGrind>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteGrinder">
+		<defName>VNPERP_NutrientPasteGrinderCompact3T</defName>
+		<label>high tech compact nutrient paste grinder</label>
+		<description>A compact version of high tech machine that synthesizes edible nutrient paste from organic feedstocks placed in adjacent hoppers. It consumes less ingredients and time than any other meal production method - but nobody likes eating nutrient paste. Accepts raw food, but not rough plant matter like hay. It does not actually dispense the nutrient paste, but it allows it to be pumped into vats and dispensers in the network. It can work with up to 4 inputs of food at the same time.</description>
+		<graphicData>
+			<texPath>Things/Building/GrinderCompact/NutrientPasteGrinderCompactT3</texPath>
+		</graphicData>
+		<uiIconScale>0.66</uiIconScale>
+		<size>(2,2)</size>
+		<statBases>
+			<MaxHitPoints>350</MaxHitPoints>
+			<WorkToBuild>5800</WorkToBuild>
+		</statBases>
+		<costList>
+			<Steel>400</Steel>
+			<ComponentIndustrial>6</ComponentIndustrial>
+			<Plasteel>100</Plasteel>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<designatorDropdown>VNPERP_NutrientPasteGrinderCompact_SET</designatorDropdown>
+		<comps Inherit="False">
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>180</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>13</constructionSkillPrerequisite>
+		<researchPrerequisites Inherit="False">
+			<li>VNPERPNutrientPasteT3</li>
+			<li>VNPERPCompact</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<AdditionalGrind>3</AdditionalGrind>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	
+  
+	<DesignatorDropdownGroupDef>
+		<defName>VNPERP_NutrientPasteFeedingTube_SET</defName>
+	</DesignatorDropdownGroupDef>
+	
+	<ThingDef Name="VNPERP_NutrientPasteFeedingTube" ParentName="VNPE_NutrientPasteDripper">
+		<defName>VNPERP_NutrientPasteFeedingTube0T</defName>
+		<label>nutrient paste feeding tube</label>
+		<description>An over bed device that feeds a person lying in bed whenever they are hungry, provided that nutrient paste feeding tube is connected to a nutrient paste vat. It must be placed directly on a bed. Placing more than one nutrient paste feeding tube for each person has no effect.</description>
+		<thingClass>VNPEReimaginedProgression.Building_NutrientPasteFeedingTube</thingClass>
+		<graphicData>
+			<texPath>Things/Building/FeedingTube/NutrientPasteFeedingTubeT0</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<shaderType>CutoutComplex</shaderType>
+			<color>(255,255,255)</color>
+			<drawSize>(2,2)</drawSize>
+			<shadowData>
+				<volume>(0.55, 0.30, 0.40)</volume>
+			</shadowData>
+			<damageData>
+				<rectN>(0.2812,0.0312,0.4375,0.3203)</rectN>
+				<rectS>(0.2812,0.8125,0.4375,0.3359)</rectS>
+				<rectE>(-0.0625,0.3594,0.3516,0.414)</rectE>
+				<rectW>(0.7109,0.3594,0.3516,0.414)</rectW>
+				<cornerTR>Damage/Corner</cornerTR>
+			</damageData>
+		</graphicData>
+		<uiIconPath>Things/Building/FeedingTube/NutrientPasteFeedingTubeT0</uiIconPath>
+		<uiIconScale>0.6</uiIconScale>
+		<altitudeLayer>BuildingOnTop</altitudeLayer>
+		<passability>Standable</passability>
+		<fillPercent>0.1</fillPercent>
+		<statBases>
+			<MaxHitPoints>50</MaxHitPoints>
+			<WorkToBuild>8000</WorkToBuild>
+			<Mass>8</Mass>
+			<Flammability>0.6</Flammability>
+		</statBases>
+		<costList>
+			<Steel>35</Steel>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<building>
+			<destroySound>BuildingDestroyed_Metal_Small</destroySound>
+			<forceShowRoomStats>true</forceShowRoomStats>
+			<isEdifice>false</isEdifice>
+		</building>
+		<clearBuildingArea>false</clearBuildingArea>
+		<designatorDropdown>VNPERP_NutrientPasteFeedingTube_SET</designatorDropdown>
+		<comps Inherit="False">
+			<li Class="CompProperties_Facility">
+				<maxSimultaneous>2</maxSimultaneous>
+				<mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+				<mustBePlacedAdjacentCardinalToBedHead>true</mustBePlacedAdjacentCardinalToBedHead>
+			</li>
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>45</basePowerConsumption>
+			</li>
+		</comps>
+		<placeWorkers Inherit="False">
+			<li>PlaceWorker_ShowFacilitiesConnections</li>
+			<li>VNPEReimaginedProgression.PlaceWorker_NutrientPasteFeedingTube</li>
+		</placeWorkers>
+		<constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+		<researchPrerequisites Inherit="False">
+			<li>VNPERPNutrientPasteFeedingTube</li>
+		</researchPrerequisites>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPERP_NutrientPasteFeedingTube">
+		<defName>VNPERP_NutrientPasteFeedingTubeDT</defName>
+		<label>diluted nutrient paste feeding tube</label>
+		<description>An over bed device that feeds a person lying in bed whenever they are hungry, provided that nutrient paste feeding tube is connected to a nutrient paste vat. It must be placed directly on a bed. Placing more than one nutrient paste feeding tube for each person has no effect.</description>
+		<graphicData>
+			<texPath>Things/Building/FeedingTube/NutrientPasteFeedingTubeTD</texPath>
+		</graphicData>
+		<uiIconPath>Things/Building/FeedingTube/NutrientPasteFeedingTubeTD</uiIconPath>
+		<statBases>
+			<MaxHitPoints>40</MaxHitPoints>
+			<WorkToBuild>6000</WorkToBuild>
+			<Mass>7</Mass>
+		</statBases>
+		<costList>
+			<Steel>25</Steel>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<comps Inherit="False">
+			<li Class="CompProperties_Facility">
+				<maxSimultaneous>2</maxSimultaneous>
+				<mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+				<mustBePlacedAdjacentCardinalToBedHead>true</mustBePlacedAdjacentCardinalToBedHead>
+			</li>
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>35</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteTD</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<customMeal>MealNutrientPasteDT</customMeal>
+				<storageCost>0.66667</storageCost>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPERP_NutrientPasteFeedingTube">
+		<defName>VNPERP_NutrientPasteFeedingTube1T</defName>
+		<label>simple nutrient paste feeding tube</label>
+		<description>An over bed device that feeds a person lying in bed whenever they are hungry, provided that nutrient paste feeding tube is connected to a nutrient paste vat. It must be placed directly on a bed. Placing more than one nutrient paste feeding tube for each person has no effect.</description>
+		<graphicData>
+			<texPath>Things/Building/FeedingTube/NutrientPasteFeedingTubeT1</texPath>
+		</graphicData>
+		<uiIconPath>Things/Building/FeedingTube/NutrientPasteFeedingTubeT1</uiIconPath>
+		<statBases>
+			<MaxHitPoints>55</MaxHitPoints>
+			<WorkToBuild>10000</WorkToBuild>
+			<Mass>8</Mass>
+		</statBases>
+		<costList>
+			<Steel>55</Steel>
+			<ComponentIndustrial>3</ComponentIndustrial>
+		</costList>
+		<comps Inherit="False">
+			<li Class="CompProperties_Facility">
+				<maxSimultaneous>2</maxSimultaneous>
+				<mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+				<mustBePlacedAdjacentCardinalToBedHead>true</mustBePlacedAdjacentCardinalToBedHead>
+			</li>
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>50</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>12</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteT1</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<customMeal>MealNutrientPaste1T</customMeal>
+				<storageCost>1.66667</storageCost>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPERP_NutrientPasteFeedingTube">
+		<defName>VNPERP_NutrientPasteFeedingTube2T</defName>
+		<label>fine nutrient paste feeding tube</label>
+		<description>An over bed device that feeds a person lying in bed whenever they are hungry, provided that nutrient paste feeding tube is connected to a nutrient paste vat. It must be placed directly on a bed. Placing more than one nutrient paste feeding tube for each person has no effect.</description>
+		<graphicData>
+			<texPath>Things/Building/FeedingTube/NutrientPasteFeedingTubeT2</texPath>
+		</graphicData>
+		<uiIconPath>Things/Building/FeedingTube/NutrientPasteFeedingTubeT2</uiIconPath>
+		<statBases>
+			<MaxHitPoints>65</MaxHitPoints>
+			<WorkToBuild>12000</WorkToBuild>
+			<Mass>9</Mass>
+		</statBases>
+		<costList>
+			<Steel>70</Steel>
+			<ComponentIndustrial>4</ComponentIndustrial>
+			<Plasteel>20</Plasteel>
+		</costList>
+		<comps Inherit="False">
+			<li Class="CompProperties_Facility">
+				<maxSimultaneous>2</maxSimultaneous>
+				<mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+				<mustBePlacedAdjacentCardinalToBedHead>true</mustBePlacedAdjacentCardinalToBedHead>
+			</li>
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>55</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>14</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteT2</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<customMeal>MealNutrientPaste2T</customMeal>
+				<storageCost>2.5</storageCost>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPERP_NutrientPasteFeedingTube">
+		<defName>VNPERP_NutrientPasteFeedingTube3T</defName>
+		<label>lavish nutrient paste feeding tube</label>
+		<description>An over bed device that feeds a person lying in bed whenever they are hungry, provided that nutrient paste feeding tube is connected to a nutrient paste vat. It must be placed directly on a bed. Placing more than one nutrient paste feeding tube for each person has no effect.</description>
+		<graphicData>
+			<texPath>Things/Building/FeedingTube/NutrientPasteFeedingTubeT3</texPath>
+		</graphicData>
+		<uiIconPath>Things/Building/FeedingTube/NutrientPasteFeedingTubeT3</uiIconPath>
+		<statBases>
+			<MaxHitPoints>75</MaxHitPoints>
+			<WorkToBuild>16000</WorkToBuild>
+			<Mass>9</Mass>
+		</statBases>
+		<costList>
+			<Steel>70</Steel>
+			<ComponentIndustrial>4</ComponentIndustrial>
+			<Plasteel>60</Plasteel>
+			<ComponentSpacer>1</ComponentSpacer>
+		</costList>
+		<comps Inherit="False">
+			<li Class="CompProperties_Facility">
+				<maxSimultaneous>2</maxSimultaneous>
+				<mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+				<mustBePlacedAdjacentCardinalToBedHead>true</mustBePlacedAdjacentCardinalToBedHead>
+			</li>
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>70</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>16</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteT3</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<customMeal>MealNutrientPaste3T</customMeal>
+				<storageCost>3.33333</storageCost>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	
+	
+	<ThingDef Name="VNPERP_NutrientPasteProcessor" ParentName="BuildingBase" Abstract="True">
+		<altitudeLayer>Building</altitudeLayer>
+		<rotatable>false</rotatable>
+		<neverMultiSelect>true</neverMultiSelect>
+		<uiIconScale>0.6</uiIconScale>
+		<fillPercent>0.5</fillPercent>
+		<useHitPoints>True</useHitPoints>
+		<statBases>
+			<MaxHitPoints>150</MaxHitPoints>
+			<WorkToBuild>1200</WorkToBuild>
+			<Flammability>1.0</Flammability>
+		</statBases>
+		<building>
+			<heatPerTickWhileWorking>0.10</heatPerTickWhileWorking>
+			<soundDispense>DispensePaste</soundDispense>
+		</building>
+		<tickerType>Normal</tickerType>
+		<size>(1,1)</size>
+		<designationCategory>Production</designationCategory>
+		<uiOrder>2131</uiOrder>
+		<passability>PassThroughOnly</passability>
+		<pathCost>70</pathCost>
+		<surfaceType>Item</surfaceType>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPERP_NutrientPasteProcessor">
+		<defName>VNPERP_NutrientPasteProcessorCT</defName>
+		<label>nutrient paste compactor</label>
+		<description>A device that compresses and dehydrates nutrient paste into ready-to-eat cubes.</description>
+		<graphicData>
+			<texPath>Things/Building/Processor/NutrientPasteProcessorTC</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1.85,1.85)</drawSize>
+			<damageData>
+				<cornerTL>Damage/Corner</cornerTL>
+				<cornerTR>Damage/Corner</cornerTR>
+				<cornerBL>Damage/Corner</cornerBL>
+				<cornerBR>Damage/Corner</cornerBR>
+			</damageData>
+		</graphicData>
+		<uiIconScale>0.51</uiIconScale>
+		<costList>
+			<Steel>80</Steel>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<comps>
+			<li Class="VNPEReimaginedProgression.CompProperties_NutrientPasteProcessor">
+				<ticksPerProduction>800</ticksPerProduction>
+				<NutrientPasteCost>1.5</NutrientPasteCost>
+				<ItemProducedAmount>15</ItemProducedAmount>
+				<ItemProducedDef>MealNutrientPasteCT</ItemProducedDef>
+				<MaxCapacity>225</MaxCapacity>
+			</li>
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>75</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteTC</li>
+		</researchPrerequisites>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPERP_NutrientPasteProcessor">
+		<defName>VNPERP_NutrientPasteProcessorST</defName>
+		<label>nutrient paste packager</label>
+		<description>A device that preserves nutrient paste into ready-to-eat survival packs. Much of the ingredients are wasted in the preservation process.</description>
+		<graphicData>
+			<texPath>Things/Building/Processor/NutrientPasteProcessorTS</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1.39,1.39)</drawSize>
+			<damageData>
+				<cornerTL>Damage/Corner</cornerTL>
+				<cornerTR>Damage/Corner</cornerTR>
+				<cornerBL>Damage/Corner</cornerBL>
+				<cornerBR>Damage/Corner</cornerBR>
+			</damageData>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>150</MaxHitPoints>
+			<WorkToBuild>1800</WorkToBuild>
+		</statBases>
+		<costList>
+			<Steel>100</Steel>
+			<ComponentIndustrial>3</ComponentIndustrial>
+		</costList>
+		<comps>
+			<li Class="VNPEReimaginedProgression.CompProperties_NutrientPasteProcessor">
+				<ticksPerProduction>500</ticksPerProduction>
+				<NutrientPasteCost>2</NutrientPasteCost>
+				<ItemProducedAmount>1</ItemProducedAmount>
+				<ItemProducedDef>MealNutrientPasteST</ItemProducedDef>
+				<MaxCapacity>30</MaxCapacity>
+			</li>
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>100</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteTS</li>
+		</researchPrerequisites>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPERP_NutrientPasteProcessor">
+		<defName>VNPERP_NutrientPasteProcessorRT</defName>
+		<label>nutrient paste refinery</label>
+		<description>A device that extracting biofuel from nutrient paste. Make a batch of chemfuel as a result.</description>
+		<graphicData>
+			<texPath>Things/Building/Processor/NutrientPasteProcessorTR</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1.85,1.85)</drawSize>
+			<damageData>
+				<cornerTL>Damage/Corner</cornerTL>
+				<cornerTR>Damage/Corner</cornerTR>
+				<cornerBL>Damage/Corner</cornerBL>
+				<cornerBR>Damage/Corner</cornerBR>
+			</damageData>
+		</graphicData>
+		<uiIconScale>0.51</uiIconScale>
+		<size>(1,1)</size>
+		<statBases>
+			<MaxHitPoints>150</MaxHitPoints>
+			<WorkToBuild>2400</WorkToBuild>
+		</statBases>
+		<costList>
+			<Steel>125</Steel>
+			<ComponentIndustrial>3</ComponentIndustrial>
+		</costList>
+		<comps>
+			<li Class="VNPEReimaginedProgression.CompProperties_NutrientPasteProcessor">
+				<ticksPerProduction>1100</ticksPerProduction>
+				<NutrientPasteCost>5</NutrientPasteCost>
+				<ItemProducedAmount>15</ItemProducedAmount>
+				<ItemProducedDef>Chemfuel</ItemProducedDef>
+				<MaxCapacity>300</MaxCapacity>
+				<pipeNetTarget MayRequire="VanillaExpanded.VChemfuelE">VCHE_ChemfuelNet</pipeNetTarget>
+			</li>
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li MayRequire="VanillaExpanded.VChemfuelE" Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VCHE_ChemfuelNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>150</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>BiofuelRefining</li>
+			<li>VNPERPNutrientPasteT1</li>
+		</researchPrerequisites>
+	</ThingDef>
+	
+	
+  
+	<DesignatorDropdownGroupDef>
+		<defName>VNPERP_NutrientPasteTap_SET</defName>
+	</DesignatorDropdownGroupDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteTap">
+		<defName>VNPERP_NutrientPasteTapDT</defName>
+		<label>diluted nutrient paste tap</label>
+		<description>A hopper-like storage basin meant to hold dispensed diluted nutrient paste meal from the vats. Can be used by colonists and prisoners. Nutrient paste meal dispensed and ready for pick-up can deteriorate.</description>
+		<graphicData>
+			<texPath>Things/Building/Tap/NutrientPasteTapTD</texPath>
+			<color>(255,255,255)</color>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>200</MaxHitPoints>
+			<WorkToBuild>1350</WorkToBuild>
+		</statBases>
+		<costList>
+			<Steel>30</Steel>
+			<ComponentIndustrial>1</ComponentIndustrial>
+		</costList>
+		<comps Inherit="False">
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>60</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+		<researchPrerequisites Inherit="False">
+			<li>VNPERPNutrientPasteTD</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<customMeal>MealNutrientPasteDT</customMeal>
+				<storageCost>0.66667</storageCost>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteTap">
+		<defName>VNPERP_NutrientPasteTap1T</defName>
+		<label>simple nutrient paste tap</label>
+		<description>A hopper-like storage basin meant to hold dispensed simple nutrient paste meal from the vats. Can be used by colonists and prisoners. Nutrient paste meal dispensed and ready for pick-up can deteriorate.</description>
+		<graphicData>
+			<texPath>Things/Building/Tap/NutrientPasteTapT1</texPath>
+			<color>(255,255,255)</color>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>275</MaxHitPoints>
+			<WorkToBuild>2250</WorkToBuild>
+		</statBases>
+		<costList>
+			<Steel>120</Steel>
+			<ComponentIndustrial>4</ComponentIndustrial>
+		</costList>
+		<comps Inherit="False">
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>120</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+		<researchPrerequisites Inherit="False">
+			<li>VNPERPNutrientPasteT1</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<customMeal>MealNutrientPaste1T</customMeal>
+				<storageCost>1.66667</storageCost>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteTap">
+		<defName>VNPERP_NutrientPasteTap2T</defName>
+		<label>fine nutrient paste tap</label>
+		<description>A hopper-like storage basin meant to hold dispensed fine nutrient paste meal from the vats. Can be used by colonists and prisoners. Nutrient paste meal dispensed and ready for pick-up can deteriorate.</description>
+		<graphicData>
+			<texPath>Things/Building/Tap/NutrientPasteTapT2</texPath>
+			<color>(255,255,255)</color>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>325</MaxHitPoints>
+			<WorkToBuild>2700</WorkToBuild>
+		</statBases>
+		<costList>
+			<Steel>150</Steel>
+			<ComponentIndustrial>5</ComponentIndustrial>
+			<Plasteel>25</Plasteel>
+			<ComponentSpacer>1</ComponentSpacer>
+		</costList>
+		<comps Inherit="False">
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>140</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>12</constructionSkillPrerequisite>
+		<researchPrerequisites Inherit="False">
+			<li>VNPERPNutrientPasteT2</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<customMeal>MealNutrientPaste2T</customMeal>
+				<storageCost>2.5</storageCost>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteTap">
+		<defName>VNPERP_NutrientPasteTap3T</defName>
+		<label>lavish nutrient paste tap</label>
+		<description>A hopper-like storage basin meant to hold dispensed lavish nutrient paste meal from the vats. Can be used by colonists and prisoners. Nutrient paste meal dispensed and ready for pick-up can deteriorate.</description>
+		<graphicData>
+			<texPath>Things/Building/Tap/NutrientPasteTapT3</texPath>
+			<color>(255,255,255)</color>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>375</MaxHitPoints>
+			<WorkToBuild>3600</WorkToBuild>
+		</statBases>
+		<costList>
+			<Steel>175</Steel>
+			<ComponentIndustrial>6</ComponentIndustrial>
+			<Plasteel>75</Plasteel>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<comps Inherit="False">
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>175</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>16</constructionSkillPrerequisite>
+		<researchPrerequisites Inherit="False">
+			<li>VNPERPNutrientPasteT3</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<customMeal>MealNutrientPaste3T</customMeal>
+				<storageCost>3.33333</storageCost>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	
+	
+	<DesignatorDropdownGroupDef>
+		<defName>VNPERP_NutrientPasteDripper_SET</defName>
+	</DesignatorDropdownGroupDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteDripper">
+		<defName>VNPERP_NutrientPasteDripperDT</defName>
+		<label>diluted nutrient paste dripper</label>
+		<description>A bedside device that feeds a person lying in bed whenever they are hungry, provided that nutrient paste dripper is connected to a nutrient paste vat. It must be placed directly adjacent to and facing the head of the bed. Placing more than one nutrient paste dripper near the same bed has no effect.</description>
+		<graphicData>
+			<texPath>Things/Building/Dripper/NutrientPasteDripperTD</texPath>
+			<color>(255,255,255)</color>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>80</MaxHitPoints>
+			<WorkToBuild>4500</WorkToBuild>
+			<Mass>18</Mass>
+		</statBases>
+		<costList>
+			<Steel>35</Steel>
+			<ComponentIndustrial>1</ComponentIndustrial>
+		</costList>
+		<comps Inherit="False">
+			<li Class="CompProperties_Facility">
+				<maxSimultaneous>2</maxSimultaneous>
+				<mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+				<mustBePlacedAdjacentCardinalToAndFacingBedHead>true</mustBePlacedAdjacentCardinalToAndFacingBedHead>
+			</li>
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>50</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteTD</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<customMeal>MealNutrientPasteDT</customMeal>
+				<storageCost>0.66667</storageCost>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteDripper">
+		<defName>VNPERP_NutrientPasteDripper1T</defName>
+		<label>simple nutrient paste dripper</label>
+		<description>A bedside device that feeds a person lying in bed whenever they are hungry, provided that nutrient paste dripper is connected to a nutrient paste vat. It must be placed directly adjacent to and facing the head of the bed. Placing more than one nutrient paste dripper near the same bed has no effect.</description>
+		<graphicData>
+			<texPath>Things/Building/Dripper/NutrientPasteDripperT1</texPath>
+			<color>(255,255,255)</color>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>110</MaxHitPoints>
+			<WorkToBuild>7500</WorkToBuild>
+			<Mass>20</Mass>
+		</statBases>
+		<costList>
+			<Steel>75</Steel>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<comps Inherit="False">
+			<li Class="CompProperties_Facility">
+				<maxSimultaneous>2</maxSimultaneous>
+				<mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+				<mustBePlacedAdjacentCardinalToAndFacingBedHead>true</mustBePlacedAdjacentCardinalToAndFacingBedHead>
+			</li>
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>55</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteT1</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<customMeal>MealNutrientPaste1T</customMeal>
+				<storageCost>1.66667</storageCost>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteDripper">
+		<defName>VNPERP_NutrientPasteDripper2T</defName>
+		<label>fine nutrient paste dripper</label>
+		<description>A bedside device that feeds a person lying in bed whenever they are hungry, provided that nutrient paste dripper is connected to a nutrient paste vat. It must be placed directly adjacent to and facing the head of the bed. Placing more than one nutrient paste dripper near the same bed has no effect.</description>
+		<graphicData>
+			<texPath>Things/Building/Dripper/NutrientPasteDripperT2</texPath>
+			<color>(255,255,255)</color>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>130</MaxHitPoints>
+			<WorkToBuild>9000</WorkToBuild>
+			<Mass>21</Mass>
+		</statBases>
+		<costList>
+			<Steel>100</Steel>
+			<ComponentIndustrial>3</ComponentIndustrial>
+			<Plasteel>25</Plasteel>
+		</costList>
+		<comps Inherit="False">
+			<li Class="CompProperties_Facility">
+				<maxSimultaneous>2</maxSimultaneous>
+				<mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+				<mustBePlacedAdjacentCardinalToAndFacingBedHead>true</mustBePlacedAdjacentCardinalToAndFacingBedHead>
+			</li>
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>60</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>12</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteT2</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<customMeal>MealNutrientPaste2T</customMeal>
+				<storageCost>2.5</storageCost>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteDripper">
+		<defName>VNPERP_NutrientPasteDripper3T</defName>
+		<label>lavish nutrient paste dripper</label>
+		<description>A bedside device that feeds a person lying in bed whenever they are hungry, provided that nutrient paste dripper is connected to a nutrient paste vat. It must be placed directly adjacent to and facing the head of the bed. Placing more than one nutrient paste dripper near the same bed has no effect.</description>
+		<graphicData>
+			<texPath>Things/Building/Dripper/NutrientPasteDripperT3</texPath>
+			<color>(255,255,255)</color>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>150</MaxHitPoints>
+			<WorkToBuild>12000</WorkToBuild>
+			<Mass>22</Mass>
+		</statBases>
+		<costList>
+			<Steel>100</Steel>
+			<ComponentIndustrial>3</ComponentIndustrial>
+			<Plasteel>75</Plasteel>
+			<ComponentSpacer>1</ComponentSpacer>
+		</costList>
+		<comps Inherit="False">
+			<li Class="CompProperties_Facility">
+				<maxSimultaneous>2</maxSimultaneous>
+				<mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+				<mustBePlacedAdjacentCardinalToAndFacingBedHead>true</mustBePlacedAdjacentCardinalToAndFacingBedHead>
+			</li>
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>75</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>14</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteT3</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<customMeal>MealNutrientPaste3T</customMeal>
+				<storageCost>3.33333</storageCost>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	
+	
+	<DesignatorDropdownGroupDef>
+		<defName>VNPERP_NutrientPasteFeeder_SET</defName>
+	</DesignatorDropdownGroupDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteFeeder">
+		<defName>VNPERP_NutrientPasteFeederDT</defName>
+		<label>diluted nutrient paste feeder</label>
+		<description>A small pipe output that allows colonists to pick up diluted nutrient paste.</description>
+		<graphicData>
+			<texPath>Things/Building/Feeder/NutrientPasteFeederTD</texPath>
+			<color>(255,255,255)</color>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>96</MaxHitPoints>
+			<WorkToBuild>600</WorkToBuild>
+			<Mass>7</Mass>
+		</statBases>
+		<costList>
+			<Steel>12</Steel>
+		</costList>
+		<building>
+			<buildingTags>
+				<li>Production</li>
+			</buildingTags>
+			<fixedStorageSettings>
+				<filter  Inherit="False">
+					<disallowNotEverStorable>true</disallowNotEverStorable>
+					<thingDefs>
+						<li>MealNutrientPasteDT</li>
+					</thingDefs>
+				</filter>
+			</fixedStorageSettings>
+			<defaultStorageSettings>
+				<priority>Important</priority>
+				<filter  Inherit="False">
+					<disallowNotEverStorable>true</disallowNotEverStorable>
+					<thingDefs>
+						<li>MealNutrientPasteDT</li>
+					</thingDefs>
+				</filter>
+			</defaultStorageSettings>
+		</building>
+		<comps Inherit="False">
+			<li Class="PipeSystem.CompProperties_ConvertResourceToThing">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+				<maxOutputStackSize>5</maxOutputStackSize>
+				<thing>MealNutrientPasteDT</thing>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>30</basePowerConsumption>
+			</li>
+		</comps>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteTD</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<customMeal>MealNutrientPasteDT</customMeal>
+				<storageCost>0.66667</storageCost>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteFeeder">
+		<defName>VNPERP_NutrientPasteFeeder1T</defName>
+		<label>simple nutrient paste feeder</label>
+		<description>A small pipe output that allows colonists to pick up simple nutrient paste.</description>
+		<graphicData>
+			<texPath>Things/Building/Feeder/NutrientPasteFeederT1</texPath>
+			<color>(255,255,255)</color>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>132</MaxHitPoints>
+			<WorkToBuild>1000</WorkToBuild>
+			<Mass>8</Mass>
+		</statBases>
+		<costList>
+			<Steel>30</Steel>
+			<ComponentIndustrial>1</ComponentIndustrial>
+		</costList>
+		<building>
+			<buildingTags>
+				<li>Production</li>
+			</buildingTags>
+			<fixedStorageSettings>
+				<filter Inherit="False">
+					<disallowNotEverStorable>true</disallowNotEverStorable>
+					<thingDefs>
+						<li>MealNutrientPaste1T</li>
+					</thingDefs>
+				</filter>
+			</fixedStorageSettings>
+			<defaultStorageSettings>
+				<priority>Important</priority>
+				<filter Inherit="False">
+					<disallowNotEverStorable>true</disallowNotEverStorable>
+					<thingDefs>
+						<li>MealNutrientPaste1T</li>
+					</thingDefs>
+				</filter>
+			</defaultStorageSettings>
+		</building>
+		<comps Inherit="False">
+			<li Class="PipeSystem.CompProperties_ConvertResourceToThing">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+				<maxOutputStackSize>5</maxOutputStackSize>
+				<thing>MealNutrientPaste1T</thing>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>55</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteT1</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<customMeal>MealNutrientPaste1T</customMeal>
+				<storageCost>1.66667</storageCost>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteFeeder">
+		<defName>VNPERP_NutrientPasteFeeder2T</defName>
+		<label>fine nutrient paste feeder</label>
+		<description>A small pipe output that allows colonists to pick up fine nutrient paste.</description>
+		<graphicData>
+			<texPath>Things/Building/Feeder/NutrientPasteFeederT2</texPath>
+			<color>(255,255,255)</color>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>156</MaxHitPoints>
+			<WorkToBuild>1200</WorkToBuild>
+			<Mass>9</Mass>
+		</statBases>
+		<costList>
+			<Steel>55</Steel>
+			<ComponentIndustrial>2</ComponentIndustrial>
+			<Plasteel>10</Plasteel>
+		</costList>
+		<building>
+			<buildingTags>
+				<li>Production</li>
+			</buildingTags>
+			<fixedStorageSettings>
+				<filter Inherit="False">
+					<disallowNotEverStorable>true</disallowNotEverStorable>
+					<thingDefs>
+						<li>MealNutrientPaste2T</li>
+					</thingDefs>
+				</filter>
+			</fixedStorageSettings>
+			<defaultStorageSettings>
+				<priority>Important</priority>
+				<filter Inherit="False">
+					<disallowNotEverStorable>true</disallowNotEverStorable>
+					<thingDefs>
+						<li>MealNutrientPaste2T</li>
+					</thingDefs>
+				</filter>
+			</defaultStorageSettings>
+		</building>
+		<comps Inherit="False">
+			<li Class="PipeSystem.CompProperties_ConvertResourceToThing">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+				<maxOutputStackSize>5</maxOutputStackSize>
+				<thing>MealNutrientPaste2T</thing>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>65</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteT2</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<customMeal>MealNutrientPaste2T</customMeal>
+				<storageCost>2.5</storageCost>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteFeeder">
+		<defName>VNPERP_NutrientPasteFeeder3T</defName>
+		<label>lavish nutrient paste feeder</label>
+		<description>A small pipe output that allows colonists to pick up lavish nutrient paste.</description>
+		<graphicData>
+			<texPath>Things/Building/Feeder/NutrientPasteFeederT3</texPath>
+			<color>(255,255,255)</color>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>180</MaxHitPoints>
+			<WorkToBuild>1600</WorkToBuild>
+			<Mass>9</Mass>
+		</statBases>
+		<costList>
+			<Steel>75</Steel>
+			<ComponentIndustrial>2</ComponentIndustrial>
+			<Plasteel>25</Plasteel>
+			<ComponentSpacer>1</ComponentSpacer>
+		</costList>
+		<building>
+			<buildingTags>
+				<li>Production</li>
+			</buildingTags>
+			<fixedStorageSettings>
+				<filter Inherit="False">
+					<disallowNotEverStorable>true</disallowNotEverStorable>
+					<thingDefs>
+						<li>MealNutrientPaste3T</li>
+					</thingDefs>
+				</filter>
+			</fixedStorageSettings>
+			<defaultStorageSettings>
+				<priority>Important</priority>
+				<filter Inherit="False">
+					<disallowNotEverStorable>true</disallowNotEverStorable>
+					<thingDefs>
+						<li>MealNutrientPaste3T</li>
+					</thingDefs>
+				</filter>
+			</defaultStorageSettings>
+		</building>
+		<comps Inherit="False">
+			<li Class="PipeSystem.CompProperties_ConvertResourceToThing">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+				<maxOutputStackSize>5</maxOutputStackSize>
+				<thing>MealNutrientPaste3T</thing>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>80</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>12</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteT3</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<customMeal>MealNutrientPaste3T</customMeal>
+				<storageCost>3.33333</storageCost>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteFeeder">
+		<defName>VNPERP_NutrientPasteFeederKT</defName>
+		<label>nutrient paste kibble feeder</label>
+		<description>A small pipe output that allows animals to pick up nutrient paste kibble.</description>
+		<graphicData>
+			<texPath>Things/Building/Feeder/NutrientPasteFeederTK</texPath>
+			<color>(255,255,255)</color>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>110</MaxHitPoints>
+			<WorkToBuild>700</WorkToBuild>
+			<Mass>7</Mass>
+		</statBases>
+		<costList>
+			<Steel>20</Steel>
+			<ComponentIndustrial>1</ComponentIndustrial>
+		</costList>
+		<building>
+			<buildingTags>
+				<li>Production</li>
+			</buildingTags>
+			<fixedStorageSettings>
+				<filter Inherit="False">
+					<disallowNotEverStorable>true</disallowNotEverStorable>
+					<thingDefs>
+						<li>MealNutrientPasteKT</li>
+					</thingDefs>
+				</filter>
+			</fixedStorageSettings>
+			<defaultStorageSettings>
+				<priority>Important</priority>
+				<filter Inherit="False">
+					<disallowNotEverStorable>true</disallowNotEverStorable>
+					<thingDefs>
+						<li>MealNutrientPasteKT</li>
+					</thingDefs>
+				</filter>
+			</defaultStorageSettings>
+		</building>
+		<comps Inherit="False">
+			<li Class="PipeSystem.CompProperties_ConvertResourceToThing">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+				<maxOutputStackSize>150</maxOutputStackSize>
+				<thing>MealNutrientPasteKT</thing>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>40</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteTK</li>
+			<li>VNPERPNutrientPasteFeeder</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<customMeal>MealNutrientPasteKT</customMeal>
+				<storageCost>0.04</storageCost>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	
+	
+	<DesignatorDropdownGroupDef>
+		<defName>VNPERP_HopperShelf_SET</defName>
+	</DesignatorDropdownGroupDef>
+	
+	<ThingDef Name="VNPERP_HopperShelf" ParentName="BuildingBase">
+		<defName>VNPERP_HopperShelf</defName>
+		<label>hopper shelf</label>
+		<description>This triple-stack shelf is designed to hold resources for machines like nutrient paste dispensers and grinders, with three times the capacity of a standard hopper. Items stored inside will never deteriorate and don't affect the beauty of their surroundings.</description>
+		<thingClass>Building_Storage</thingClass>
+		<graphicData>
+			<texPath>Things/Building/HopperShelf/HopperShelf</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<damageData>
+				<rect>(0.11,0.11,0.78,0.84)</rect>
+				<cornerTL>Damage/Corner</cornerTL>
+				<cornerTR>Damage/Corner</cornerTR>
+			</damageData>
+		</graphicData>
+		<uiIconScale>0.85</uiIconScale>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.5</fillPercent>
+		<pathCost>42</pathCost>
+		<canOverlapZones>false</canOverlapZones>
+		<building>
+			<preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+			<ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+			<maxItemsInCell>3</maxItemsInCell>
+			<isHopper>true</isHopper>
+			<storageGroupTag>Hopper</storageGroupTag>
+			<blueprintClass>Blueprint_Storage</blueprintClass>
+			<fixedStorageSettings>
+				<priority>Important</priority>
+				<filter>
+					<categories>
+						<li>FoodRaw</li>
+					</categories>
+					<specialFiltersToDisallow>
+						<li>AllowPlantFood</li>
+					</specialFiltersToDisallow>
+				</filter>
+			</fixedStorageSettings>
+			<defaultStorageSettings>
+				<priority>Important</priority>
+				<filter>
+					<categories>
+						<li>FoodRaw</li>
+					</categories>
+					<disallowedThingDefs>
+						<li>Meat_Human</li>
+						<li>Meat_Megaspider</li>
+						<li MayRequire="Ludeon.RimWorld.Anomaly">Meat_Twisted</li>
+					</disallowedThingDefs>
+				</filter>
+			</defaultStorageSettings>
+			<buildingTags>
+				<li>Production</li>
+			</buildingTags>
+		</building>
+		<inspectorTabs>
+			<li>ITab_Storage</li>
+		</inspectorTabs>
+		<castEdgeShadows>true</castEdgeShadows>
+		<statBases>
+			<WorkToBuild>800</WorkToBuild>
+			<MaxHitPoints>150</MaxHitPoints>
+			<Flammability>0.5</Flammability>
+		</statBases>
+		<costList>
+			<Steel>25</Steel>
+		</costList>
+		<tickerType>Never</tickerType>
+		<rotatable>true</rotatable>
+		<neverMultiSelect>true</neverMultiSelect>
+		<designationCategory>Production</designationCategory>
+		<uiOrder>2140</uiOrder>
+		<surfaceType>Item</surfaceType>
+		<designatorDropdown>VNPERP_HopperShelf_SET</designatorDropdown>
+		<placeWorkers>
+			<li>PlaceWorker_NextToHopperAccepter</li>
+		</placeWorkers>
+		<constructEffect>ConstructMetal</constructEffect>
+		<researchPrerequisites>
+			<li>VNPERPHopperShelf</li>
+		</researchPrerequisites>
+        <comps>
+          <li Class="VNPE.CompProperties_RegisterToGrinder" />
+        </comps>
+	</ThingDef>
+
+</Defs>
