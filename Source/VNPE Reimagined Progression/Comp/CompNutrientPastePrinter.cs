@@ -1,0 +1,243 @@
+﻿using PipeSystem;
+using RimWorld;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using Verse;
+using VNPE;
+
+namespace VNPEReimaginedProgression
+{
+    public class CompNutrientPastePrinter : ThingComp
+    {
+        public CompProperties_NutrientPastePrinter Props => (CompProperties_NutrientPastePrinter)props;
+
+        protected CompPowerTrader powerTraderComp;
+
+        public bool isPowerOn => powerTraderComp?.PowerOn ?? true;
+
+        public CompResource ResourceComp => resourceComp ?? (resourceComp = parent.GetComp<CompResource>());
+        private CompResource resourceComp;
+
+        private List<ThingDef> IngredientsList = new List<ThingDef>();
+        protected List<int> ProducedThings = [-1, -1];
+
+        public int tickNextProduction = -1;
+        public int MaxCapacity => parent.def.building.maxItemsInCell;
+
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            powerTraderComp = parent.GetComp<CompPowerTrader>();
+        }
+
+        public override void CompTick()
+        {
+            base.CompTick();
+            if (Find.TickManager.TicksGame >= tickNextProduction && parent.Spawned)
+            {
+                if (TryProduce())
+                {
+                    tickNextProduction = Find.TickManager.TicksGame + Props.ticksPerProduction;
+                }
+                else
+                {
+                    tickNextProduction = Find.TickManager.TicksGame + 60;
+                }
+            }
+        }
+
+        public bool TryProduce()
+        {
+            PipeNet pipeNet;
+            if (!isPowerOn || !FlickUtility.WantsToBeOn(parent) || ResourceComp == null || (pipeNet = ResourceComp.PipeNet) == null || !(parent is ISlotGroupParent slotGroupParent))
+            {
+                return false;
+            }
+            bool isProduced = false;
+            List<Thing> helfThings = slotGroupParent.GetSlotGroup().HeldThings.ToList();
+            IngredientsList = new List<ThingDef>();
+            for (int i = 0; i < pipeNet.storages.Count; i++)
+            {
+                CompRegisterIngredients compRegisterIngredients = pipeNet.storages[i].parent.TryGetComp<CompRegisterIngredients>();
+                if (compRegisterIngredients != null)
+                {
+                    IngredientsList.AddRange(compRegisterIngredients.ingredients.Where((ThingDef td1) => !IngredientsList.Any((ThingDef td2) => td2 == td1)));
+                }
+            }
+            foreach ((int value, int count) in ProducedThings.CountBy(v => v))
+            {
+                NutrientPastePrinterOption option = Option(value);
+                if (option == null)
+                {
+                    continue;
+                }
+                int consumed = 0;
+                int canProduce = Math.Min(CheckProduce(option, pipeNet), option.maxProduced * count);
+                for (int i = 0; i < helfThings.Count && canProduce > 0; i++)
+                {
+                    Thing heldThing = helfThings[i];
+                    int missing = heldThing.def.stackLimit - heldThing.stackCount;
+                    if (heldThing.def == option.thingDef && missing > 0)
+                    {
+                        Thing thing = ThingMaker.MakeThing(option.thingDef);
+                        int canAdd = Math.Min(canProduce, missing);
+                        thing.stackCount = canAdd;
+                        consumed += canAdd;
+                        canProduce -= canAdd;
+                        CompIngredients compIngredients = thing.TryGetComp<CompIngredients>();
+                        if (compIngredients != null && IngredientsList != null)
+                        {
+                            compIngredients.ingredients = IngredientsList.ToList();
+                        }
+                        GenPlace.TryPlaceThing(thing, parent.Position, parent.Map, ThingPlaceMode.Near);
+                    }
+                }
+                int freeSlots = Math.Min(MaxCapacity - helfThings.Count, count - helfThings.Count(t => t.def == option.thingDef));
+                for (int i = 0; i < freeSlots && canProduce > 0; i++)
+                {
+                    Thing thing = ThingMaker.MakeThing(option.thingDef);
+                    int canAdd = Math.Min(canProduce, thing.def.stackLimit);
+                    thing.stackCount = canAdd;
+                    consumed += canAdd;
+                    canProduce -= canAdd;
+                    CompIngredients compIngredients = thing.TryGetComp<CompIngredients>();
+                    if (compIngredients != null && IngredientsList != null)
+                    {
+                        compIngredients.ingredients = IngredientsList.ToList();
+                    }
+                    GenPlace.TryPlaceThing(thing, parent.Position, parent.Map, ThingPlaceMode.Near);
+                }
+                if (consumed > 0)
+                {
+                    isProduced = true;
+                }
+                Consume(consumed, option, pipeNet);
+            }
+            return isProduced;
+
+        }
+
+        public void Consume(int consumed, NutrientPastePrinterOption option, PipeNet pipeNet)
+        {
+            float toConsume = consumed * option.NutrientPasteCost;
+            if (toConsume > pipeNet.Stored)
+            {
+                Log.Error($"[VNPERP] Consumed more than stored: {toConsume} > {pipeNet.Stored}");
+                toConsume = pipeNet.Stored;
+            }
+            pipeNet.DrawAmongStorage(toConsume, pipeNet.storages);
+        }
+
+        public int CheckProduce(NutrientPastePrinterOption option, PipeNet pipeNet)
+        {
+            if (pipeNet.Stored < option.NutrientPasteCost)
+            {
+                return 0;
+            }
+            return Mathf.FloorToInt(pipeNet.Stored / option.NutrientPasteCost);
+        }
+
+        public NutrientPastePrinterOption Option(int index)
+        {
+            return Props.options.ElementAtOrDefault(index);
+        }
+
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
+        {
+            foreach (Gizmo gizmo in base.CompGetGizmosExtra())
+            {
+                yield return gizmo;
+            }
+            yield return new Command_Action
+            {
+                action = delegate
+                {
+                    List<FloatMenuOption> floatMenuOptions = new List<FloatMenuOption>();
+                    for (int i = 0; i < ProducedThings.Count; i++)
+                    {
+                        int indexSel = i;
+                        NutrientPastePrinterOption option = Option(ProducedThings[indexSel]);
+                        if (option == null)
+                        {
+                            floatMenuOptions.Add(new FloatMenuOption("VNPEReimaginedProgression.Printer.Gizmo.SetSlots.Slot".Translate(indexSel), delegate
+                            {
+                                SelectProduct(-1, indexSel);
+                            }));
+                        }
+                        else
+                        {
+                            floatMenuOptions.Add(new FloatMenuOption(option.thingDef.LabelCap, delegate
+                            {
+                                SelectProduct(ProducedThings[indexSel], indexSel);
+                            },
+                            option.thingDef));
+                        }
+                    }
+                    Find.WindowStack.Add(new FloatMenu(floatMenuOptions));
+                },
+                defaultLabel = "VNPEReimaginedProgression.Printer.Gizmo.SetSlots.Label".Translate(),
+                defaultDesc = "VNPEReimaginedProgression.Printer.Gizmo.SetSlots.Desc".Translate(),
+                icon = ContentFinder<Texture2D>.Get("UI/Commands/NutrientPastePrinter")
+            };
+        }
+
+        public void SelectProduct(int indexOld, int slot)
+        {
+            List<FloatMenuOption> floatMenuOptions = new List<FloatMenuOption>();
+            for (int i = 0; i < Props.options.Count; i++)
+            {
+                int indexSel = i;
+                NutrientPastePrinterOption option = Props.options[indexSel];
+                floatMenuOptions.Add(new FloatMenuOption($"{option.thingDef.LabelCap}: x{option.NutrientPasteCost:F2}", delegate
+                {
+                    ProducedThings[slot] = indexSel;
+                },
+                option.thingDef));
+            }
+            floatMenuOptions.Add(new FloatMenuOption("DisabledCommand".Translate(), delegate
+            {
+                ProducedThings[slot] = -1;
+            }));
+            Find.WindowStack.Add(new FloatMenu(floatMenuOptions));
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            List<string> inspectStrings = new List<string>();
+            string str = base.CompInspectStringExtra();
+            List<string> slots = new List<string>();
+            foreach ((int value, int count) in ProducedThings.CountBy(v => v))
+            {
+                NutrientPastePrinterOption option = Option(value);
+                if (option == null)
+                {
+                    continue;
+                }
+                slots.Add($"{option.thingDef.label} x{count}");
+            }
+            if (slots.NullOrEmpty())
+            {
+                slots.Add("DisabledCommand".Translate());
+            }
+            inspectStrings.Add("VNPEReimaginedProgression.Printer.InspectString.Setting".Translate(string.Join(", ", slots)));
+            if (!str.NullOrEmpty())
+            {
+                inspectStrings.Add(str);
+            }
+            return string.Join("\n", inspectStrings);
+        }
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Collections.Look(ref ProducedThings, "ProducedThings", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && ProducedThings == null)
+            {
+                ProducedThings = [-1, -1];
+            }
+            Scribe_Values.Look(ref tickNextProduction, "tickNextProduction", -1);
+        }
+    }
+}

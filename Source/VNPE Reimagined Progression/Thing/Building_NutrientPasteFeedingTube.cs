@@ -74,7 +74,7 @@ namespace VNPEReimaginedProgression
                                 bottom = pawn.Position + IntVec3.East;
                                 break;
                             }
-                    };
+                    }
                     if (!(pawn.Position == position || bottom == position))
                     {
                         continue;

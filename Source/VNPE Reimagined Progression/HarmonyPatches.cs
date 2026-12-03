@@ -104,7 +104,10 @@ namespace VNPEReimaginedProgression
             {
                 for (int i = 0; i < VNPERP.AdditionalGrind; i++)
                 {
-                    __instance.TryProducePaste();
+                    if (!__instance.TryProducePaste())
+                    {
+                        break;
+                    }
                 }
             }
         }

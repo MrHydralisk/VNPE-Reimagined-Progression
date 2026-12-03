@@ -242,6 +242,237 @@
 		</modExtensions>
 	</ThingDef>
 	
+	<ThingDef ParentName="VNPE_NutrientPasteGrinder">
+		<defName>VNPERP_NutrientPasteGrinderMini</defName>
+		<label>high tech mini nutrient paste grinder</label>
+		<description>A compact version of high tech machine that synthesizes edible nutrient paste from organic feedstocks placed in adjacent hoppers. It consumes less ingredients and time than any other meal production method - but nobody likes eating nutrient paste. Accepts raw food, but not rough plant matter like hay. It does not actually dispense the nutrient paste, but it allows it to be pumped into vats and dispensers in the network. It can work with 1 input of food at the same time.</description>
+		<graphicData>
+			<texPath>Things/Building/GrinderCompact/NutrientPasteGrinderCompactT3</texPath>
+		</graphicData>
+		<uiIconScale>0.66</uiIconScale>
+		<size>(1,1)</size>
+		<statBases>
+			<MaxHitPoints>350</MaxHitPoints>
+			<WorkToBuild>5800</WorkToBuild>
+		</statBases>
+		<costList>
+			<Steel>400</Steel>
+			<ComponentIndustrial>6</ComponentIndustrial>
+			<Plasteel>100</Plasteel>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<designatorDropdown>VNPERP_NutrientPasteGrinderCompact_SET</designatorDropdown>
+		<comps Inherit="False">
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>50</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+		<researchPrerequisites Inherit="False">
+			<li>VNPERPNutrientPasteT3</li>
+			<li>VNPERPCompact</li>
+		</researchPrerequisites>
+	</ThingDef>
+	
+	
+	
+	<DesignatorDropdownGroupDef>
+		<defName>VNPERP_NutrientPasteGrinderShelf_SET</defName>
+	</DesignatorDropdownGroupDef>
+	
+	<ThingDef Name="VNPE_NutrientPasteGrinderShelf" ParentName="VNPE_NutrientPasteGrinder" Abstract="True">
+    <thingClass>VNPEReimaginedProgression.Building_NutrientGrinderShelf</thingClass>
+		<uiIconScale>0.66</uiIconScale>
+		<size>(2,2)</size>
+		<designatorDropdown>VNPERP_NutrientPasteGrinderShelf_SET</designatorDropdown>
+		<building>
+			<preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+			<ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+			<maxItemsInCell>2</maxItemsInCell>
+			<blueprintClass>Blueprint_Storage</blueprintClass>
+			<fixedStorageSettings>
+				<priority>Important</priority>
+				<filter>
+					<categories>
+						<li>FoodRaw</li>
+					</categories>
+					<specialFiltersToDisallow>
+						<li>AllowPlantFood</li>
+					</specialFiltersToDisallow>
+				</filter>
+			</fixedStorageSettings>
+			<defaultStorageSettings>
+				<priority>Important</priority>
+				<filter>
+					<categories>
+						<li>FoodRaw</li>
+					</categories>
+					<disallowedThingDefs>
+						<li>Meat_Human</li>
+						<li>Meat_Megaspider</li>
+						<li MayRequire="Ludeon.RimWorld.Anomaly">Meat_Twisted</li>
+					</disallowedThingDefs>
+				</filter>
+			</defaultStorageSettings>
+			<buildingTags>
+				<li>Production</li>
+			</buildingTags>
+		</building>
+		<comps Inherit="False">
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+		</comps>
+		<inspectorTabs>
+			<li>ITab_Storage</li>
+		</inspectorTabs>
+		<surfaceType>Item</surfaceType>
+		<researchPrerequisites Inherit="False">
+			<li>VNPERPGrinderShelf</li>
+		</researchPrerequisites>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteGrinderShelf">
+		<defName>VNPERP_NutrientPasteGrinderShelf1T</defName>
+		<label>improved nutrient paste grinder shelf</label>
+		<description>A shelf version of improved machine that synthesizes edible nutrient paste from organic feedstocks placed in adjacent hoppers. It consumes less ingredients and time than any other meal production method - but nobody likes eating nutrient paste. Accepts raw food, but not rough plant matter like hay. It does not actually dispense the nutrient paste, but it allows it to be pumped into vats and dispensers in the network. It can work with 1 input of food at the same time.</description>
+		<graphicData>
+			<texPath>Things/Building/GrinderCompact/NutrientPasteGrinderCompactT1</texPath>
+		</graphicData>
+		<size>(2,2)</size>
+		<statBases>
+			<MaxHitPoints>250</MaxHitPoints>
+			<WorkToBuild>3600</WorkToBuild>
+		</statBases>
+		<costList>
+			<Steel>100</Steel>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<comps>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>90</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteT1</li>
+		</researchPrerequisites>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteGrinderShelf">
+		<defName>VNPERP_NutrientPasteGrinderShelf2T</defName>
+		<label>advanced nutrient paste grinder shelf</label>
+		<description>A shelf version of advanced machine that synthesizes edible nutrient paste from organic feedstocks placed in adjacent hoppers. It consumes less ingredients and time than any other meal production method - but nobody likes eating nutrient paste. Accepts raw food, but not rough plant matter like hay. It does not actually dispense the nutrient paste, but it allows it to be pumped into vats and dispensers in the network. It can work with up to 2 inputs of food at the same time.</description>
+		<graphicData>
+			<texPath>Things/Building/GrinderCompact/NutrientPasteGrinderCompactT2</texPath>
+		</graphicData>
+		<size>(2,2)</size>
+		<statBases>
+			<MaxHitPoints>300</MaxHitPoints>
+			<WorkToBuild>4400</WorkToBuild>
+		</statBases>
+		<costList>
+			<Steel>200</Steel>
+			<ComponentIndustrial>4</ComponentIndustrial>
+			<Plasteel>35</Plasteel>
+			<ComponentSpacer>1</ComponentSpacer>
+		</costList>
+		<comps>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>120</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>9</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteT2</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<AdditionalGrind>1</AdditionalGrind>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteGrinderShelf">
+		<defName>VNPERP_NutrientPasteGrinderShelf3T</defName>
+		<label>high tech nutrient paste grinder shelf</label>
+		<description>A shelf version of high tech machine that synthesizes edible nutrient paste from organic feedstocks placed in adjacent hoppers. It consumes less ingredients and time than any other meal production method - but nobody likes eating nutrient paste. Accepts raw food, but not rough plant matter like hay. It does not actually dispense the nutrient paste, but it allows it to be pumped into vats and dispensers in the network. It can work with up to 4 inputs of food at the same time.</description>
+		<graphicData>
+			<texPath>Things/Building/GrinderCompact/NutrientPasteGrinderCompactT3</texPath>
+		</graphicData>
+		<size>(2,2)</size>
+		<statBases>
+			<MaxHitPoints>350</MaxHitPoints>
+			<WorkToBuild>5800</WorkToBuild>
+		</statBases>
+		<costList>
+			<Steel>400</Steel>
+			<ComponentIndustrial>6</ComponentIndustrial>
+			<Plasteel>100</Plasteel>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<comps>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>180</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>12</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteT3</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="VNPEReimaginedProgression.VNPERPDefModExtension">
+				<AdditionalGrind>3</AdditionalGrind>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteGrinderShelf">
+		<defName>VNPERP_NutrientPasteGrinderShelfPortable</defName>
+		<label>portable high tech mini nutrient paste grinder shelf</label>
+		<description>A shelf version of high tech machine that synthesizes edible nutrient paste from organic feedstocks placed in adjacent hoppers. It consumes less ingredients and time than any other meal production method - but nobody likes eating nutrient paste. Accepts raw food, but not rough plant matter like hay. It does not actually dispense the nutrient paste, but it allows it to be pumped into vats and dispensers in the network. It can work with up to 4 inputs of food at the same time.</description>
+		<graphicData>
+			<texPath>Things/Building/GrinderCompact/NutrientPasteGrinderCompactT3</texPath>
+		</graphicData>
+		<size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+		<statBases>
+			<MaxHitPoints>350</MaxHitPoints>
+			<WorkToBuild>5800</WorkToBuild>
+		</statBases>
+		<costList>
+			<Steel>400</Steel>
+			<ComponentIndustrial>6</ComponentIndustrial>
+			<Plasteel>100</Plasteel>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<comps>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>180</basePowerConsumption>
+			</li>
+		</comps>
+		<constructionSkillPrerequisite>12</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteT3</li>
+		</researchPrerequisites>
+	</ThingDef>
+	
 	
   
 	<DesignatorDropdownGroupDef>
@@ -1333,6 +1564,89 @@
 				<storageCost>0.04</storageCost>
 			</li>
 		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="VNPE_NutrientPasteFeeder">
+		<defName>VNPERP_NutrientPastePrinter</defName>
+		<label>nutrient paste printer</label>
+		<description>A small pipe output that allows animals to pick up nutrient paste kibble.</description>
+		<graphicData>
+			<texPath>Things/Building/Feeder/NutrientPasteFeederTK</texPath>
+			<color>(255,255,255)</color>
+		</graphicData>
+<tickerType>Normal</tickerType>
+  <designatorDropdown IsNull="True" />
+		<statBases>
+			<MaxHitPoints>110</MaxHitPoints>
+			<WorkToBuild>700</WorkToBuild>
+			<Mass>7</Mass>
+		</statBases>
+		<costList>
+			<Steel>20</Steel>
+			<ComponentIndustrial>1</ComponentIndustrial>
+		</costList>
+		<building>
+			<maxItemsInCell>2</maxItemsInCell>
+			<buildingTags>
+				<li>Production</li>
+			</buildingTags>
+			<fixedStorageSettings>
+				<filter Inherit="False">
+					<disallowNotEverStorable>true</disallowNotEverStorable>
+					<thingDefs>
+						<li>MealNutrientPaste</li>
+						<li>MealNutrientPaste1T</li>
+						<li>MealNutrientPaste2T</li>
+						<li>MealNutrientPasteKT</li>
+					</thingDefs>
+				</filter>
+			</fixedStorageSettings>
+			<defaultStorageSettings>
+				<priority>Important</priority>
+				<filter Inherit="False">
+					<disallowNotEverStorable>true</disallowNotEverStorable>
+					<thingDefs>
+						<li>MealNutrientPaste</li>
+						<li>MealNutrientPaste1T</li>
+						<li>MealNutrientPaste2T</li>
+						<li>MealNutrientPasteKT</li>
+					</thingDefs>
+				</filter>
+			</defaultStorageSettings>
+		</building>
+		<comps Inherit="False">
+			<li Class="VNPEReimaginedProgression.CompProperties_NutrientPastePrinter">
+				<ticksPerProduction>150</ticksPerProduction>
+				<options>
+					<li>
+					<thingDef>MealNutrientPaste</thingDef>
+					</li>
+					<li>
+					<thingDef>MealNutrientPaste1T</thingDef>
+					<NutrientPasteCost>1.66667</NutrientPasteCost>
+					</li>
+					<li>
+					<thingDef>MealNutrientPaste2T</thingDef>
+					<NutrientPasteCost>2.5</NutrientPasteCost>
+					</li>
+					<li>
+					<thingDef>MealNutrientPasteKT</thingDef>
+					<NutrientPasteCost>0.04</NutrientPasteCost>
+					<maxProduced>25</maxProduced>
+					<isAutoCaravan>true</isAutoCaravan>
+					</li>
+				</options>
+			</li>
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+		</comps>
+		<constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteTK</li>
+			<li>VNPERPNutrientPasteFeeder</li>
+		</researchPrerequisites>
 	</ThingDef>
 	
 	

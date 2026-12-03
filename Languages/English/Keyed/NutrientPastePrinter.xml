@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+	<VNPEReimaginedProgression.Printer.Gizmo.SetSlots.Slot>Slot {0}</VNPEReimaginedProgression.Printer.Gizmo.SetSlots.Slot>
+	<VNPEReimaginedProgression.Printer.Gizmo.SetSlots.Label>Production Plan</VNPEReimaginedProgression.Printer.Gizmo.SetSlots.Label>
+	<VNPEReimaginedProgression.Printer.Gizmo.SetSlots.Desc>Change current production plan per each slot.</VNPEReimaginedProgression.Printer.Gizmo.SetSlots.Desc>
+	
+	
+	
+	<VNPEReimaginedProgression.Printer.InspectString.Setting>Set to produce: {0}.</VNPEReimaginedProgression.Printer.InspectString.Setting>
+
+</LanguageData>

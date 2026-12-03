@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+	<VNPEReimaginedProgression.Printer.Gizmo.SetSlots.Slot>Слот {0}</VNPEReimaginedProgression.Printer.Gizmo.SetSlots.Slot>
+	<VNPEReimaginedProgression.Printer.Gizmo.SetSlots.Label>План производства</VNPEReimaginedProgression.Printer.Gizmo.SetSlots.Label>
+	<VNPEReimaginedProgression.Printer.Gizmo.SetSlots.Desc>Изменить текущий план производства для каждого слота.</VNPEReimaginedProgression.Printer.Gizmo.SetSlots.Desc>
+	
+	
+	
+	<VNPEReimaginedProgression.Printer.InspectString.Setting>Настроен на производство: {0}.</VNPEReimaginedProgression.Printer.InspectString.Setting>
+
+</LanguageData>
