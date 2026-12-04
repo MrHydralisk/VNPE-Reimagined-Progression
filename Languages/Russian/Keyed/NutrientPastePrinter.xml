@@ -8,5 +8,9 @@
 	
 	
 	<VNPEReimaginedProgression.Printer.InspectString.Setting>Настроен на производство: {0}.</VNPEReimaginedProgression.Printer.InspectString.Setting>
+	
+	
+	
+	<VNPEReimaginedProgression.Caravan.InspectString.StoredVat>Питательной пасты в ёмкостях : {0} / {1}.</VNPEReimaginedProgression.Caravan.InspectString.StoredVat>
 
 </LanguageData>

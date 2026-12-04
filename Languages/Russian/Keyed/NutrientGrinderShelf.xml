@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+	<VNPEReimaginedProgression.NutrientGrinderShelf.Gizmo.isBerriesOnly.Label>Режим каравана: только ягоды.</VNPEReimaginedProgression.NutrientGrinderShelf.Gizmo.isBerriesOnly.Label>
+	<VNPEReimaginedProgression.NutrientGrinderShelf.Gizmo.isBerriesOnly.Desc>Если включено, в караване будут автоматически перерабатываться только ягоды, а полученная паста — закачиваться в резервуары. Если отключено, будут использоваться настройки хранилища.</VNPEReimaginedProgression.NutrientGrinderShelf.Gizmo.isBerriesOnly.Desc>
+
+</LanguageData>

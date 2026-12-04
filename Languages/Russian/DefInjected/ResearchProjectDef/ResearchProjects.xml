@@ -33,6 +33,9 @@
 
 	<VNPERPNutrientPasteT2.label>Вкусная питательная паста</VNPERPNutrientPasteT2.label>
 	<VNPERPNutrientPasteT2.description>Внедрите вторичный вкусовой компонент для улучшения общего вкуса.\n\nЭто потребует увеличения количества жидкой питательной пасты на 50% на порцию по сравнению с простой питательной пастой.</VNPERPNutrientPasteT2.description>
+	
+	<VNPERPGrinderShelf.label>стеллаж-измельчитель</VNPERPGrinderShelf.label>
+	<VNPERPGrinderShelf.description>Изучение способов объединения загрузочного стеллажа с компактным измельчителем питательной пасты, что повышает компактность конструкции ценой снижения скорости производства.</VNPERPGrinderShelf.description>
 
 	<VNPERPCompact.label>Компактность</VNPERPCompact.label>
 	<VNPERPCompact.description>Разработайте методы уменьшения размеров оборудования для питательной пасты, делая его более эффективным по занимаемой площади.</VNPERPCompact.description>

@@ -6,6 +6,7 @@
 		<label>Nutrient Paste</label>
 		<generalTitle>Vanilla Nutrient Paste Expanded: Reimagined Progression research projects</generalTitle>
 		<generalDescription>Nutrient paste technology development.</generalDescription>
+		<generalRules IsNull="True" />
 	</ResearchTabDef>
 
 	<ResearchProjectDef Name="VNPEReimaginedProgressionResearchBase" Abstract="True">
