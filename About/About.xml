@@ -8,7 +8,7 @@
 		<li>1.6</li>
 		<li>1.7</li>
 	</supportedVersions>
-	<modIconPath IgnoreIfNoMatchingField="True">Things/Building/Grinder/NutrientPasteGrinderT3</modIconPath>
+	<modIconPath IgnoreIfNoMatchingField="True">UI/Commands/NutrientPastePrinter</modIconPath>
 	<description>Revisit of Vanilla Nutrient Paste Expanded to add new functionality, content and improve it progression.</description>
 	<modDependencies>
 		<li>

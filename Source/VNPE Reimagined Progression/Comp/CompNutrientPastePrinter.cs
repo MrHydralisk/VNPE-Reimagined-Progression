@@ -273,7 +273,6 @@ namespace VNPEReimaginedProgression
                     {
                         ingredientsList.AddRange(compRegisterIngredients.ingredients.Where((ThingDef td1) => !ingredientsList.Any((ThingDef td2) => td2 == td1)));
                     }
-                    Log.Message($"TryFeed {amount}/{consumed} from {vat.parent} {vat.AmountStored}");
                     vat.DrawResource(amount);
                     consumed -= amount;
                     if (consumed <= 0)
@@ -283,7 +282,6 @@ namespace VNPEReimaginedProgression
                 }
             }
             thing.stackCount = canAdd;
-            Log.Message($"TryFeed {pawn} with {thing} x{thing.stackCount}");
             CompIngredients compIngredients = thing.TryGetComp<CompIngredients>();
             if (compIngredients != null && ingredientsList != null)
             {

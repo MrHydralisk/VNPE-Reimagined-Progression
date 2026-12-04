@@ -78,7 +78,12 @@ namespace VNPEReimaginedProgression
             val.Patch(AccessTools.Method(typeof(CompRegisterIngredients), "CompTickRare"), transpiler: new HarmonyMethod(patchType, "CRI_CompTickRare_Transpiler"));
             val.Patch(AccessTools.Method(typeof(CompConvertToThing), "OutputResource"), prefix: new HarmonyMethod(patchType, "CCTT_OutputResource_Prefix"));
 
-            val.Patch(AccessTools.Method(typeof(CaravanInventoryUtility), "TryGetBestFood"), postfix: new HarmonyMethod(patchType, "CIU_TryGetBestFood_Postfix"));
+            if (VNPERPMod.Settings.PatchCaravanPaste)
+            {
+                val.Patch(AccessTools.Method(typeof(CaravanInventoryUtility), "TryGetBestFood"), postfix: new HarmonyMethod(patchType, "CIU_TryGetBestFood_Postfix"));
+                val.Patch(AccessTools.Method(typeof(Caravan), "GetInspectString"), postfix: new HarmonyMethod(typeof(HarmonyPatches), "C_GetInspectString_Postfix"));
+                val.Patch(AccessTools.Method(typeof(Caravan_NeedsTracker), "TrySatisfyFoodNeed"), transpiler: new HarmonyMethod(patchType, "CNT_TrySatisfyFoodNeed_Transpiler"));
+            }
         }
 
         public static IEnumerable<CodeInstruction> BNG_Tick_Transpiler(IEnumerable<CodeInstruction> instructions, ILGenerator il)
@@ -522,6 +527,56 @@ namespace VNPEReimaginedProgression
                     __result = true;
                 }
             }
+        }
+
+        public static void C_GetInspectString_Postfix(Caravan __instance, ref string __result)
+        {
+            VNPERPCaravanData data = VNPERPUtility.GetCaravanData(__instance);
+            if (data == null || data.Vats.Count == 0)
+            {
+                return;
+            }
+            List<string> inspectStrings = new List<string>();
+            if (!__result.NullOrEmpty())
+            {
+                inspectStrings.Add(__result);
+            }
+            inspectStrings.Add($"VNPEReimaginedProgression.Caravan.InspectString.StoredVat".Translate(data.availablePaste.ToStringDecimalIfSmall(), data.maximumPaste.ToStringDecimalIfSmall()));
+            __result = string.Join("\n", inspectStrings);
+        }
+
+        public static IEnumerable<CodeInstruction> CNT_TrySatisfyFoodNeed_Transpiler(IEnumerable<CodeInstruction> instructions)
+        {
+            CodeMatcher matcher = new CodeMatcher(instructions);
+            matcher.MatchStartForward(
+                new CodeMatch(OpCodes.Stfld, AccessTools.Field(typeof(Caravan), nameof(Caravan.notifiedOutOfFood)))
+            );
+            if (matcher.IsInvalid)
+            {
+                Log.Error("[VNPERP] CNT_TrySatisfyFoodNeed_Transpiler failed to find notifiedOutOfFood!");
+                return instructions;
+            }
+            matcher.MatchStartBackwards(
+                new CodeMatch(OpCodes.Call, AccessTools.Method(typeof(CaravanInventoryUtility), nameof(CaravanInventoryUtility.TryGetBestFood)))
+            );
+            if (matcher.IsInvalid)
+            {
+                Log.Error("[VNPERP] CNT_TrySatisfyFoodNeed_Transpiler failed to find TryGetBestFood!");
+                return instructions;
+            }
+            matcher.Advance(1)
+                   .Insert(
+                       new CodeInstruction(matcher.Instruction),
+                       new CodeInstruction(OpCodes.Ldarg_0),
+                       new CodeInstruction(OpCodes.Ldfld, AccessTools.Field(typeof(Caravan_NeedsTracker), "caravan")),
+                       new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(HarmonyPatches), "IsCanPrint"))
+                   );
+            return matcher.InstructionEnumeration();
+        }
+
+        public static bool IsCanPrint(Caravan caravan)
+        {
+            return VNPERPUtility.GetCaravanData(caravan)?.isCanPrint ?? false;
         }
     }
 }

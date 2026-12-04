@@ -8,5 +8,9 @@
 	
 	
 	<VNPEReimaginedProgression.Printer.InspectString.Setting>Set to produce: {0}.</VNPEReimaginedProgression.Printer.InspectString.Setting>
+	
+	
+	
+	<VNPEReimaginedProgression.Caravan.InspectString.StoredVat>Nutrient paste in vats: {0} / {1}.</VNPEReimaginedProgression.Caravan.InspectString.StoredVat>
 
 </LanguageData>

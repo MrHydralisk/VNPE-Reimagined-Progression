@@ -49,6 +49,9 @@ namespace VNPEReimaginedProgression
         }
 
         public float availablePaste => Vats.Sum(crs => crs.AmountStored);
+        public float maximumPaste => Vats.Sum(crs => crs.StorageCapacity);
         public float leftToFillPaste => Vats.Sum(crs => crs.StorageCapacity - crs.AmountStored);
+
+        public bool isCanPrint => availablePaste >= 1 && Printers.Count > 0;
     }
 }
