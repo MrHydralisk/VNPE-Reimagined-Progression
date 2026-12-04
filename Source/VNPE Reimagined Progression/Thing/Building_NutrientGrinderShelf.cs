@@ -15,13 +15,15 @@ namespace VNPEReimaginedProgression
 
         public CompResource resourceComp;
 
-        private const int produceTicksNeeded = 800;
+        public const int produceTicksNeeded = 800;
 
         private Effecter effecter;
 
-        private int nextTick = -1;
+        public int nextTick = -1;
 
         public bool isPowerOn => powerComp?.PowerOn ?? true;
+
+        public bool isBerriesOnly = true;
 
         public override void SpawnSetup(Map map, bool respawningAfterLoad)
         {
@@ -150,7 +152,22 @@ namespace VNPEReimaginedProgression
             {
                 yield return gizmo;
             }
-            yield return BuildCopyCommandUtility.FindAllowedDesignator(ThingDefOf.Hopper);
+            if (def.Minifiable && VNPERPMod.Settings.PatchCaravanPaste)
+            {
+                Command_Toggle command_TogglePipe = new Command_Toggle();
+                command_TogglePipe.defaultLabel = "VNPEReimaginedProgression.NutrientGrinderShelf.Gizmo.isBerriesOnly.Label".Translate();
+                command_TogglePipe.defaultDesc = "VNPEReimaginedProgression.NutrientGrinderShelf.Gizmo.isBerriesOnly.Desc".Translate();
+                command_TogglePipe.isActive = () => isBerriesOnly;
+                command_TogglePipe.toggleAction = delegate
+                {
+                    isBerriesOnly = !isBerriesOnly;
+                };
+                command_TogglePipe.activateSound = isBerriesOnly ? SoundDefOf.Tick_Low : SoundDefOf.Tick_High;
+                command_TogglePipe.icon = DefOfLocal.RawBerries.uiIcon;
+                command_TogglePipe.hotKey = KeyBindingDefOf.Misc6;
+                command_TogglePipe.Order = 30;
+                yield return command_TogglePipe;
+            }
         }
 
         public override string GetInspectString()
@@ -168,6 +185,7 @@ namespace VNPEReimaginedProgression
         {
             base.ExposeData();
             Scribe_Values.Look(ref nextTick, "nextTick", 0);
+            Scribe_Values.Look(ref isBerriesOnly, "isBerriesOnly", true);
         }
     }
 }

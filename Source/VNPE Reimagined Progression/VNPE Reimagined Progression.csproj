@@ -15,7 +15,7 @@
 		<Configurations>1.5;1.6;1.7</Configurations>
     
 		<AssemblyTitle>VNPE Reimagined Progression</AssemblyTitle>
-		<Description/>
+		<Description />
 		<Company>Hydra Digital Development</Company>
 		<Product>VNPE Reimagined Progression</Product>
 		<Copyright>Copyright © 2026</Copyright>
@@ -60,13 +60,13 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Publicize Include="VNPE:VNPE.Building_NutrientGrinder.TryProducePaste"/>
+		<Publicize Include="VNPE:VNPE.Building_NutrientGrinder.TryProducePaste" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Krafs.Publicizer" Version="2.3.2" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" PrivateAssets="all"/>
-		<PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.4982-unstable"/>
-		<PackageReference Include="Lib.Harmony" Version="3.0.0-rc.2" IncludeAssets="compile" PrivateAssets="all"/>
+		<PackageReference Include="Krafs.Publicizer" Version="2.3.2" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" PrivateAssets="all" />
+		<PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5028" />
+		<PackageReference Include="Lib.Harmony" Version="3.0.0-rc.2" IncludeAssets="compile" PrivateAssets="all" />
 	</ItemGroup>
 
 </Project>

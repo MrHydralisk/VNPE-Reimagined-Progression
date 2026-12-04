@@ -1,4 +1,5 @@
-﻿using HarmonyLib;
+﻿using CommunityToolkit.HighPerformance;
+using HarmonyLib;
 using PipeSystem;
 using RimWorld;
 using RimWorld.Planet;
@@ -83,6 +84,7 @@ namespace VNPEReimaginedProgression
                 val.Patch(AccessTools.Method(typeof(CaravanInventoryUtility), "TryGetBestFood"), postfix: new HarmonyMethod(patchType, "CIU_TryGetBestFood_Postfix"));
                 val.Patch(AccessTools.Method(typeof(Caravan), "GetInspectString"), postfix: new HarmonyMethod(typeof(HarmonyPatches), "C_GetInspectString_Postfix"));
                 val.Patch(AccessTools.Method(typeof(Caravan_NeedsTracker), "TrySatisfyFoodNeed"), transpiler: new HarmonyMethod(patchType, "CNT_TrySatisfyFoodNeed_Transpiler"));
+                val.Patch(AccessTools.Method(typeof(Caravan), "TickInterval"), postfix: new HarmonyMethod(typeof(HarmonyPatches), "C_TickInterval_Postfix"));
             }
         }
 
@@ -564,19 +566,125 @@ namespace VNPEReimaginedProgression
                 Log.Error("[VNPERP] CNT_TrySatisfyFoodNeed_Transpiler failed to find TryGetBestFood!");
                 return instructions;
             }
-            matcher.Advance(1)
-                   .Insert(
-                       new CodeInstruction(matcher.Instruction),
-                       new CodeInstruction(OpCodes.Ldarg_0),
-                       new CodeInstruction(OpCodes.Ldfld, AccessTools.Field(typeof(Caravan_NeedsTracker), "caravan")),
-                       new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(HarmonyPatches), "IsCanPrint"))
-                   );
+            matcher.Advance(1).Insert
+            (
+                new CodeInstruction(matcher.Instruction),
+                new CodeInstruction(OpCodes.Ldarg_0),
+                new CodeInstruction(OpCodes.Ldfld, AccessTools.Field(typeof(Caravan_NeedsTracker), "caravan")),
+                new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(HarmonyPatches), "IsCanPrint"))
+            );
             return matcher.InstructionEnumeration();
         }
 
         public static bool IsCanPrint(Caravan caravan)
         {
             return VNPERPUtility.GetCaravanData(caravan)?.isCanPrint ?? false;
+        }
+
+        public static void C_TickInterval_Postfix(Caravan __instance, int delta)
+        {
+            VNPERPCaravanData data = VNPERPUtility.GetCaravanData(__instance);
+            if (data == null || data.Grinders.Count == 0)
+            {
+                return;
+            }
+            Building_NutrientGrinderShelf grinderTicker = data.Grinders.FirstOrDefault();
+            int ticksGame = Find.TickManager.TicksGame;
+            if (ticksGame < grinderTicker.nextTick)
+            {
+                return;
+            }
+            grinderTicker.nextTick = ticksGame + Building_NutrientGrinderShelf.produceTicksNeeded;
+            float space = data.leftToFillPaste;
+            if (space < 1)
+            {
+                return;
+            }
+            List<Thing> invItems = CaravanInventoryUtility.AllInventoryItems(__instance);
+            bool inventoryChanged = false;
+            foreach (Building_NutrientGrinderShelf grinder in data.Grinders)
+            {
+                float costPerPaste = grinder.def.building.nutritionCostPerDispense;
+                float maxNutritionNeeded = Mathf.Min(costPerPaste, space * costPerPaste);
+                if (maxNutritionNeeded <= 0f)
+                {
+                    break;
+                }
+                float nutrition = 0f;
+                List<ThingCount> thingToGrind = [];
+                for (int i = invItems.Count - 1; i >= 0; i--)
+                {
+                    Thing thing = invItems[i];
+                    if (grinder.isBerriesOnly ? thing.def == DefOfLocal.RawBerries : Building_NutrientPasteDispenser.IsAcceptableFeedstock(thing.def) && grinder.GetStoreSettings().AllowedToAccept(thing))
+                    {
+                        float singleNutrition = thing.GetStatValue(StatDefOf.Nutrition);
+                        int countToTake = Mathf.Min(thing.stackCount, Mathf.CeilToInt((maxNutritionNeeded - nutrition) / singleNutrition));
+                        if (countToTake > 0)
+                        {
+                            nutrition += countToTake * singleNutrition;
+                            thingToGrind.Add(new ThingCount(thing, countToTake));
+                            if (nutrition >= maxNutritionNeeded)
+                            {
+                                break;
+                            }
+                        }
+                    }
+                }
+                if (nutrition < maxNutritionNeeded || thingToGrind.NullOrEmpty())
+                {
+                    continue;
+                }
+                float paste = Mathf.Min(space, nutrition / costPerPaste);
+                IEnumerable<ThingDef> ingredients = thingToGrind.Select(tc => tc.Thing.def).Distinct();
+                foreach (CompResourceStorage vat in data.Vats)
+                {
+                    float availableSpace = vat.StorageCapacity - vat.AmountStored;
+                    if (availableSpace <= 0f)
+                    {
+                        continue;
+                    }
+                    float toAdd = Mathf.Min(paste, availableSpace);
+                    vat.AddResource(toAdd);
+                    CompRegisterIngredients registerIngredientsComp = vat.parent.TryGetComp<CompRegisterIngredients>();
+                    if (registerIngredientsComp != null)
+                    {
+                        foreach (ThingDef ingredient in ingredients)
+                        {
+                            registerIngredientsComp.RegisterIngredient(ingredient);
+                        }
+                    }
+                    paste -= toAdd;
+                    space -= toAdd;
+                    if (paste <= 0)
+                    {
+                        break;
+                    }
+                }
+                for (int c = 0; c < thingToGrind.Count; c++)
+                {
+                    ThingCount thingCount = thingToGrind[c];
+                    if (thingCount.Count >= thingCount.Thing.stackCount)
+                    {
+                        invItems.Remove(thingCount.Thing);
+                        thingCount.Thing.Destroy();
+                        inventoryChanged = true;
+                    }
+                    else
+                    {
+                        thingCount.Thing.SplitOff(thingCount.Count).Destroy();
+                    }
+                }
+                grinder.nextTick = ticksGame + Building_NutrientGrinderShelf.produceTicksNeeded;
+                inventoryChanged = true;
+                if (space <= 1)
+                {
+                    break;
+                }
+            }
+            if (inventoryChanged)
+            {
+                __instance.RecacheInventory();
+            }
         }
     }
 }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+	<VNPEReimaginedProgression.NutrientGrinderShelf.Gizmo.isBerriesOnly.Label>Berries only caravan mode.</VNPEReimaginedProgression.NutrientGrinderShelf.Gizmo.isBerriesOnly.Label>
+	<VNPEReimaginedProgression.NutrientGrinderShelf.Gizmo.isBerriesOnly.Desc>When enabled will auto grind berries and store paste in vats while in caravan. When disabled will follow storage settings.</VNPEReimaginedProgression.NutrientGrinderShelf.Gizmo.isBerriesOnly.Desc>
+
+</LanguageData>
