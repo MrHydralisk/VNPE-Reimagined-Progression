@@ -74,10 +74,11 @@ namespace VNPEReimaginedProgression
                 }
                 data.ignoreTillTick = ticksGame + 2500 + (caravan.ID % 250);
             }
-            //else
-            //{
-            //CheckRemovedItemsCaravanData();
-            //}
+            else if (ticksGame >= data.lastTick + 60)
+            {
+                data.CheckRemovedItems(caravan);
+                data.lastTick = ticksGame;
+            }
             return data;
         }
     }
