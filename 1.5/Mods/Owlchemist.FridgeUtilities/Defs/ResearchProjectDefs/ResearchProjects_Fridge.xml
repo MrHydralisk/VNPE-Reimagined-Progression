@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<ResearchProjectDef ParentName="VNPEReimaginedProgressionResearchBase">
+		<defName>VNPERPNutrientPasteRefrigeration</defName>
+		<label>refrigeration</label>
+		<description>Learn how to use cooling technology to keep nutrient paste refridgerated.</description>
+		<baseCost>1200</baseCost>
+		<prerequisites>
+			<li>VNPERPNutrientPasteT1</li>
+			<li>AirConditioning</li>
+		</prerequisites>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<researchViewX>2</researchViewX>
+		<researchViewY>0</researchViewY>
+	</ResearchProjectDef>
+
+</Defs>

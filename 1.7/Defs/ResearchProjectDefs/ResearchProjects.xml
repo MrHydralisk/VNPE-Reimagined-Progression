@@ -53,20 +53,6 @@
 	</ResearchProjectDef>
 
 	<ResearchProjectDef ParentName="VNPEReimaginedProgressionResearchBase">
-		<defName>VNPERPNutrientPasteT1</defName>
-		<label>simple nutrient paste</label>
-		<description>Analyze and optimize filtration parameters to reduce undesirable flavor compounds in nutrient paste.\n\nThis will require a 66% increase in nutrient paste fluid per portion in comparison to nutrient paste meal.</description>
-		<baseCost>800</baseCost>
-		<prerequisites>
-			<li>MicroelectronicsBasics</li>
-			<li>VNPERPNutrientPasteSystem</li>
-		</prerequisites>
-		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<researchViewX>1</researchViewX>
-		<researchViewY>2.5</researchViewY>
-	</ResearchProjectDef>
-
-	<ResearchProjectDef ParentName="VNPEReimaginedProgressionResearchBase">
 		<defName>VNPERPNutrientPasteTC</defName>
 		<label>nutrient paste cubes</label>
 		<description>Develop preservation techniques for nutrient paste through condensation and dehydration. Great for traveling.\n\nThis will require a 50% increase in nutrient paste fluid per portion of 15 cubes in comparison to nutrient paste meal.</description>
@@ -106,6 +92,22 @@
 	
 
 	<ResearchProjectDef ParentName="VNPEReimaginedProgressionResearchBase">
+		<defName>VNPERPNutrientPasteT1</defName>
+		<label>simple nutrient paste</label>
+		<description>Analyze and optimize filtration parameters to reduce undesirable flavor compounds in nutrient paste.\n\nThis will require a 66% increase in nutrient paste fluid per portion in comparison to nutrient paste meal.</description>
+		<baseCost>800</baseCost>
+		<prerequisites>
+			<li>MicroelectronicsBasics</li>
+			<li>VNPERPNutrientPasteSystem</li>
+		</prerequisites>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<researchViewX>2</researchViewX>
+		<researchViewY>2.5</researchViewY>
+	</ResearchProjectDef>
+	
+	
+
+	<ResearchProjectDef ParentName="VNPEReimaginedProgressionResearchBase">
 		<defName>VNPERPNutrientPasteFeedingTube</defName>
 		<label>feeding tube</label>
 		<description>Develop miniaturization techniques for the nutrient paste dripper, allowing it to be integrated onto the bed structure.</description>
@@ -115,7 +117,7 @@
 			<li>VNPERPNutrientPasteDripper</li>
 		</prerequisites>
 		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<researchViewX>2</researchViewX>
+		<researchViewX>3</researchViewX>
 		<researchViewY>0.8</researchViewY>
 	</ResearchProjectDef>
 
@@ -129,25 +131,25 @@
 			<li>VNPERPNutrientPasteT1</li>
 		</prerequisites>
 		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<researchViewX>2</researchViewX>
+		<researchViewX>3</researchViewX>
 		<researchViewY>1.7</researchViewY>
 	</ResearchProjectDef>
 
 	<ResearchProjectDef ParentName="VNPEReimaginedProgressionResearchBase">
-		<defName>VNPERPNutrientPasteT2</defName>
-		<label>fine nutrient paste</label>
-		<description>Introduce a secondary flavor portion to improve the overall taste experience.\n\nThis will require a 50% increase in nutrient paste fluid per portion in comparison of simple nutrient paste meal.</description>
-		<baseCost>1600</baseCost>
+		<defName>VNPERPGrinderShelf</defName>
+		<label>grinder shelf</label>
+		<description>Research ways to combine hopper shelf with compact nutrient paste grinder, making it more space-efficient at the cost of production speed.</description>
+		<baseCost>600</baseCost>
 		<prerequisites>
-			<li>Fabrication</li>
-			<li>VNPERPNutrientPasteT1</li>
+			<li>VNPERPCompact</li>
+			<li>VNPERPHopperShelf</li>
 		</prerequisites>
 		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
 		<requiredResearchFacilities>
 			<li>MultiAnalyzer</li>
 		</requiredResearchFacilities>
-		<researchViewX>2</researchViewX>
-		<researchViewY>2.5</researchViewY>
+		<researchViewX>4</researchViewX>
+		<researchViewY>2.2</researchViewY>
 	</ResearchProjectDef>
 
 	<ResearchProjectDef ParentName="VNPEReimaginedProgressionResearchBase">
@@ -163,7 +165,7 @@
 		<requiredResearchFacilities>
 			<li>MultiAnalyzer</li>
 		</requiredResearchFacilities>
-		<researchViewX>2</researchViewX>
+		<researchViewX>3</researchViewX>
 		<researchViewY>3.3</researchViewY>
 	</ResearchProjectDef>
 
@@ -178,7 +180,7 @@
 			<li>VNPERPNutrientPasteT1</li>
 		</prerequisites>
 		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<researchViewX>2</researchViewX>
+		<researchViewX>3</researchViewX>
 		<researchViewY>4.2</researchViewY>
 	</ResearchProjectDef>
 
@@ -191,8 +193,27 @@
 			<li>VNPERPNutrientPasteTD</li>
 			<li>VNPERPNutrientPasteFeeder</li>
 		</prerequisites>
-		<researchViewX>2</researchViewX>
+		<researchViewX>3</researchViewX>
 		<researchViewY>5</researchViewY>
+	</ResearchProjectDef>
+	
+	
+
+	<ResearchProjectDef ParentName="VNPEReimaginedProgressionResearchBase">
+		<defName>VNPERPNutrientPasteT2</defName>
+		<label>fine nutrient paste</label>
+		<description>Introduce a secondary flavor portion to improve the overall taste experience.\n\nThis will require a 50% increase in nutrient paste fluid per portion in comparison of simple nutrient paste meal.</description>
+		<baseCost>1600</baseCost>
+		<prerequisites>
+			<li>Fabrication</li>
+			<li>VNPERPNutrientPasteT1</li>
+		</prerequisites>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<requiredResearchFacilities>
+			<li>MultiAnalyzer</li>
+		</requiredResearchFacilities>
+		<researchViewX>5</researchViewX>
+		<researchViewY>2.5</researchViewY>
 	</ResearchProjectDef>
 	
 	
@@ -201,7 +222,7 @@
 		<defName>VNPERPNutrientPasteHungerSuppressor</defName>
 		<label>hunger suppressor</label>
 		<description>Develop a multi-tube device that scans for organisms needing nutrition, then uses a dart to connect tube and pump nutrient paste to the target.</description>
-		<baseCost>1500</baseCost>
+		<baseCost>1200</baseCost>
 		<prerequisites>
 			<li>VNPERPNutrientPasteT2</li>
 		</prerequisites>
@@ -209,9 +230,28 @@
 		<requiredResearchFacilities>
 			<li>MultiAnalyzer</li>
 		</requiredResearchFacilities>
-		<researchViewX>3</researchViewX>
+		<researchViewX>6</researchViewX>
 		<researchViewY>1.7</researchViewY>
 	</ResearchProjectDef>
+
+	<ResearchProjectDef ParentName="VNPEReimaginedProgressionResearchBase">
+		<defName>VNPERPPortable</defName>
+		<label>portable</label>
+		<description>Utilize an internal power source and lightweight frame to produce portable nutrient paste equipment.</description>
+		<baseCost>1500</baseCost>
+		<prerequisites>
+			<li>VNPERPNutrientPasteT2</li>
+			<li>VNPERPCompact</li>
+		</prerequisites>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<requiredResearchFacilities>
+			<li>MultiAnalyzer</li>
+		</requiredResearchFacilities>
+		<researchViewX>6</researchViewX>
+		<researchViewY>3.3</researchViewY>
+	</ResearchProjectDef>
+	
+	
 
 	<ResearchProjectDef ParentName="VNPEReimaginedProgressionResearchBase">
 		<defName>VNPERPNutrientPasteT3</defName>
@@ -227,25 +267,8 @@
 		<requiredResearchFacilities>
 			<li>MultiAnalyzer</li>
 		</requiredResearchFacilities>
-		<researchViewX>3</researchViewX>
+		<researchViewX>7</researchViewX>
 		<researchViewY>2.5</researchViewY>
-	</ResearchProjectDef>
-
-	<ResearchProjectDef ParentName="VNPEReimaginedProgressionResearchBase">
-		<defName>VNPERPPortable</defName>
-		<label>portable</label>
-		<description>Utilize an internal power source and lightweight frame to produce portable nutrient paste equipment.</description>
-		<baseCost>1200</baseCost>
-		<prerequisites>
-			<li>VNPERPNutrientPasteT2</li>
-			<li>VNPERPCompact</li>
-		</prerequisites>
-		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<requiredResearchFacilities>
-			<li>MultiAnalyzer</li>
-		</requiredResearchFacilities>
-		<researchViewX>3</researchViewX>
-		<researchViewY>3.3</researchViewY>
 	</ResearchProjectDef>
 
 </Defs>
