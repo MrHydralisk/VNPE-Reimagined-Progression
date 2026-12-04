@@ -64,7 +64,7 @@ namespace VNPEReimaginedProgression
                     }
                 }
             }
-            else if (ticksGame >= nextTick - 150 && effecter != null)
+            else if (ticksGame >= nextTick - 300 && effecter != null)
             {
                 effecter?.Cleanup();
                 effecter = null;
