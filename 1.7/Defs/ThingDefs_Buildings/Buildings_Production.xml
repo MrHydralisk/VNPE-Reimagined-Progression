@@ -292,6 +292,8 @@
 		<size>(2,2)</size>
 		<designatorDropdown>VNPERP_NutrientPasteGrinderShelf_SET</designatorDropdown>
 		<building>
+			<wantsHopperAdjacent>false</wantsHopperAdjacent>
+			<relatedBuildCommands IsNull="True" />
 			<preventDeteriorationOnTop>true</preventDeteriorationOnTop>
 			<ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
 			<maxItemsInCell>2</maxItemsInCell>
@@ -1585,6 +1587,8 @@
 		<uiIconScale>0.66</uiIconScale>
 		<tickerType>Normal</tickerType>
 		<designatorDropdown>VNPERP_NutrientPastePrinter_SET</designatorDropdown>
+		<designationCategory>Production</designationCategory>
+		<uiOrder>2130</uiOrder>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
 			<WorkToBuild>1000</WorkToBuild>
