@@ -247,7 +247,8 @@
 		<label>high tech mini nutrient paste grinder</label>
 		<description>A minified version of high tech machine that synthesizes edible nutrient paste from organic feedstocks placed in adjacent hoppers. It consumes less ingredients and time than any other meal production method - but nobody likes eating nutrient paste. Accepts raw food, but not rough plant matter like hay. It does not actually dispense the nutrient paste, but it allows it to be pumped into vats and dispensers in the network. It can work with 1 input of food at the same time.</description>
 		<graphicData>
-			<texPath>Things/Building/GrinderCompact/NutrientPasteGrinderCompactT3</texPath>
+			<texPath>Things/Building/GrinderMini/NutrientPasteGrinderMini</texPath>
+			<drawSize>(2,2)</drawSize>
 		</graphicData>
 		<uiIconScale>0.66</uiIconScale>
 		<size>(1,1)</size>
@@ -342,7 +343,7 @@
 		<label>improved nutrient paste grinder shelf</label>
 		<description>A shelf version of improved machine that synthesizes edible nutrient paste from organic feedstocks placed in adjacent hoppers. It consumes less ingredients and time than any other meal production method - but nobody likes eating nutrient paste. Accepts raw food, but not rough plant matter like hay. It does not actually dispense the nutrient paste, but it allows it to be pumped into vats and dispensers in the network. It can work with 1 input of food at the same time, but slower than other version.</description>
 		<graphicData>
-			<texPath>Things/Building/GrinderCompact/NutrientPasteGrinderCompactT1</texPath>
+			<texPath>Things/Building/GrinderShelf/NutrientPasteGrinderShelfT1</texPath>
 		</graphicData>
 		<size>(2,2)</size>
 		<statBases>
@@ -371,7 +372,7 @@
 		<label>advanced nutrient paste grinder shelf</label>
 		<description>A shelf version of advanced machine that synthesizes edible nutrient paste from organic feedstocks placed in adjacent hoppers. It consumes less ingredients and time than any other meal production method - but nobody likes eating nutrient paste. Accepts raw food, but not rough plant matter like hay. It does not actually dispense the nutrient paste, but it allows it to be pumped into vats and dispensers in the network. It can work with up to 2 inputs of food at the same time, but slower than other version.</description>
 		<graphicData>
-			<texPath>Things/Building/GrinderCompact/NutrientPasteGrinderCompactT2</texPath>
+			<texPath>Things/Building/GrinderShelf/NutrientPasteGrinderShelfT2</texPath>
 		</graphicData>
 		<size>(2,2)</size>
 		<statBases>
@@ -407,7 +408,7 @@
 		<label>high tech nutrient paste grinder shelf</label>
 		<description>A shelf version of high tech machine that synthesizes edible nutrient paste from organic feedstocks placed in adjacent hoppers. It consumes less ingredients and time than any other meal production method - but nobody likes eating nutrient paste. Accepts raw food, but not rough plant matter like hay. It does not actually dispense the nutrient paste, but it allows it to be pumped into vats and dispensers in the network. It can work with up to 4 inputs of food at the same time, but slower than other version.</description>
 		<graphicData>
-			<texPath>Things/Building/GrinderCompact/NutrientPasteGrinderCompactT3</texPath>
+			<texPath>Things/Building/GrinderShelf/NutrientPasteGrinderShelfT3</texPath>
 		</graphicData>
 		<size>(2,2)</size>
 		<statBases>
@@ -443,7 +444,8 @@
 		<label>portable high tech mini nutrient paste grinder shelf</label>
 		<description>A portable shelf version of high tech machine that synthesizes edible nutrient paste from organic feedstocks placed in adjacent hoppers. It consumes less ingredients and time than any other meal production method - but nobody likes eating nutrient paste. Accepts raw food, but not rough plant matter like hay. It does not actually dispense the nutrient paste, but it allows it to be pumped into vats and dispensers in the network. It can work with 1 input of food at the same time, but slower than other version.</description>
 		<graphicData>
-			<texPath>Things/Building/GrinderCompact/NutrientPasteGrinderCompactT3</texPath>
+			<texPath>Things/Building/GrinderShelf/NutrientPasteGrinderShelfMini</texPath>
+			<drawSize>(2,2)</drawSize>
 		</graphicData>
 		<size>(1,1)</size>
 		<minifiedDef>MinifiedThing</minifiedDef>
@@ -1576,9 +1578,11 @@
 		<label>nutrient paste printer</label>
 		<description>A portable hopper-like storage basin capable of producing variety of nutrient paste meals from the vats. Have two slots for holding results preventing them from deterioration. Can be set to up to two different meals, but takes more time to produce than tap.</description>
 		<graphicData>
-			<texPath>Things/Building/Feeder/NutrientPasteFeederTK</texPath>
+			<texPath>Things/Building/Printer/NutrientPastePrinter</texPath>
 			<color>(255,255,255)</color>
+			<drawSize>(1.5,1.5)</drawSize>
 		</graphicData>
+		<uiIconScale>0.66</uiIconScale>
 		<tickerType>Normal</tickerType>
 		<designatorDropdown>VNPERP_NutrientPastePrinter_SET</designatorDropdown>
 		<statBases>

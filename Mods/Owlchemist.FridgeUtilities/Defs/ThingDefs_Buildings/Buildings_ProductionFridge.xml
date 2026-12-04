@@ -313,7 +313,7 @@
 		<label>refridgerated nutrient paste printer</label>
 		<description>A portable hopper-like storage basin capable of producing variety of nutrient paste meals from the vats. Have two slots for holding results preventing them from deterioration and equiped with refrigeration unit that prevent stored paste from spoiling. Can be set to up to two different meals, but takes more time to produce than tap.</description>
 		<graphicData>
-			<texPath>Things/Building/Feeder/NutrientPasteFeederTK</texPath>
+			<texPath>Things/Building/Printer/NutrientPasteFridgePrinter</texPath>
 		</graphicData>
 		<statBases>
 			<MaxHitPoints>140</MaxHitPoints>
