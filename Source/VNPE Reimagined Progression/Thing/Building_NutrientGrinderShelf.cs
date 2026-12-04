@@ -40,7 +40,7 @@ namespace VNPEReimaginedProgression
             if (ticksGame >= nextTick && Spawned)
             {
                 nextTick = ticksGame + produceTicksNeeded;
-                if (!isPowerOn || slotGroup == null)
+                if (!isPowerOn || !FlickUtility.WantsToBeOn(this) || slotGroup == null)
                 {
                     return;
                 }

@@ -252,14 +252,14 @@
 		<uiIconScale>0.66</uiIconScale>
 		<size>(1,1)</size>
 		<statBases>
-			<MaxHitPoints>350</MaxHitPoints>
-			<WorkToBuild>5800</WorkToBuild>
+			<MaxHitPoints>100</MaxHitPoints>
+			<WorkToBuild>1450</WorkToBuild>
 		</statBases>
 		<costList>
-			<Steel>400</Steel>
-			<ComponentIndustrial>6</ComponentIndustrial>
-			<Plasteel>100</Plasteel>
-			<ComponentSpacer>2</ComponentSpacer>
+			<Steel>75</Steel>
+			<ComponentIndustrial>2</ComponentIndustrial>
+			<Plasteel>25</Plasteel>
+			<ComponentSpacer>1</ComponentSpacer>
 		</costList>
 		<designatorDropdown>VNPERP_NutrientPasteGrinderCompact_SET</designatorDropdown>
 		<comps Inherit="False">
@@ -269,7 +269,7 @@
 			<li Class="CompProperties_Flickable"/>
 			<li Class="CompProperties_Power">
 				<compClass>CompPowerTrader</compClass>
-				<basePowerConsumption>50</basePowerConsumption>
+				<basePowerConsumption>45</basePowerConsumption>
 			</li>
 		</comps>
 		<constructionSkillPrerequisite>10</constructionSkillPrerequisite>
@@ -346,18 +346,18 @@
 		</graphicData>
 		<size>(2,2)</size>
 		<statBases>
-			<MaxHitPoints>250</MaxHitPoints>
-			<WorkToBuild>3600</WorkToBuild>
+			<MaxHitPoints>200</MaxHitPoints>
+			<WorkToBuild>1800</WorkToBuild>
 		</statBases>
 		<costList>
-			<Steel>100</Steel>
-			<ComponentIndustrial>2</ComponentIndustrial>
+			<Steel>90</Steel>
+			<ComponentIndustrial>1</ComponentIndustrial>
 		</costList>
 		<comps>
 			<li Class="CompProperties_Flickable"/>
 			<li Class="CompProperties_Power">
 				<compClass>CompPowerTrader</compClass>
-				<basePowerConsumption>90</basePowerConsumption>
+				<basePowerConsumption>45</basePowerConsumption>
 			</li>
 		</comps>
 		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
@@ -375,20 +375,20 @@
 		</graphicData>
 		<size>(2,2)</size>
 		<statBases>
-			<MaxHitPoints>300</MaxHitPoints>
-			<WorkToBuild>4400</WorkToBuild>
+			<MaxHitPoints>250</MaxHitPoints>
+			<WorkToBuild>2200</WorkToBuild>
 		</statBases>
 		<costList>
-			<Steel>200</Steel>
-			<ComponentIndustrial>4</ComponentIndustrial>
-			<Plasteel>35</Plasteel>
+			<Steel>140</Steel>
+			<ComponentIndustrial>2</ComponentIndustrial>
+			<Plasteel>15</Plasteel>
 			<ComponentSpacer>1</ComponentSpacer>
 		</costList>
 		<comps>
 			<li Class="CompProperties_Flickable"/>
 			<li Class="CompProperties_Power">
 				<compClass>CompPowerTrader</compClass>
-				<basePowerConsumption>120</basePowerConsumption>
+				<basePowerConsumption>60</basePowerConsumption>
 			</li>
 		</comps>
 		<constructionSkillPrerequisite>9</constructionSkillPrerequisite>
@@ -411,20 +411,20 @@
 		</graphicData>
 		<size>(2,2)</size>
 		<statBases>
-			<MaxHitPoints>350</MaxHitPoints>
-			<WorkToBuild>5800</WorkToBuild>
+			<MaxHitPoints>300</MaxHitPoints>
+			<WorkToBuild>2900</WorkToBuild>
 		</statBases>
 		<costList>
-			<Steel>400</Steel>
-			<ComponentIndustrial>6</ComponentIndustrial>
-			<Plasteel>100</Plasteel>
-			<ComponentSpacer>2</ComponentSpacer>
+			<Steel>240</Steel>
+			<ComponentIndustrial>3</ComponentIndustrial>
+			<Plasteel>50</Plasteel>
+			<ComponentSpacer>1</ComponentSpacer>
 		</costList>
 		<comps>
 			<li Class="CompProperties_Flickable"/>
 			<li Class="CompProperties_Power">
 				<compClass>CompPowerTrader</compClass>
-				<basePowerConsumption>180</basePowerConsumption>
+				<basePowerConsumption>90</basePowerConsumption>
 			</li>
 		</comps>
 		<constructionSkillPrerequisite>12</constructionSkillPrerequisite>
@@ -451,24 +451,21 @@
 			<li>BuildingsMisc</li>
 		</thingCategories>
 		<statBases>
-			<MaxHitPoints>350</MaxHitPoints>
-			<WorkToBuild>5800</WorkToBuild>
+			<MaxHitPoints>100</MaxHitPoints>
+			<WorkToBuild>1100</WorkToBuild>
 			<Mass>15</Mass>
 		</statBases>
 		<costList>
-			<Steel>400</Steel>
-			<ComponentIndustrial>6</ComponentIndustrial>
-			<Plasteel>100</Plasteel>
-			<ComponentSpacer>2</ComponentSpacer>
+			<Steel>50</Steel>
+			<ComponentIndustrial>1</ComponentIndustrial>
+			<Plasteel>10</Plasteel>
+			<ComponentSpacer>1</ComponentSpacer>
+			<Uranium>50</Uranium>
 		</costList>
 		<comps>
 			<li Class="CompProperties_Flickable"/>
-			<li Class="CompProperties_Power">
-				<compClass>CompPowerTrader</compClass>
-				<basePowerConsumption>180</basePowerConsumption>
-			</li>
 		</comps>
-		<constructionSkillPrerequisite>12</constructionSkillPrerequisite>
+		<constructionSkillPrerequisite>9</constructionSkillPrerequisite>
 		<researchPrerequisites>
 			<li>VNPERPNutrientPasteT3</li>
 			<li>VNPERPPortable</li>
@@ -1568,7 +1565,13 @@
 		</modExtensions>
 	</ThingDef>
 	
-	<ThingDef ParentName="VNPE_NutrientPasteFeeder">
+	
+	
+	<DesignatorDropdownGroupDef>
+		<defName>VNPERP_NutrientPastePrinter_SET</defName>
+	</DesignatorDropdownGroupDef>
+	
+	<ThingDef Name="VNPERP_NutrientPastePrinter" ParentName="VNPE_NutrientPasteFeeder">
 		<defName>VNPERP_NutrientPastePrinter</defName>
 		<label>nutrient paste printer</label>
 		<description>A portable hopper-like storage basin capable of producing variety of nutrient paste meals from the vats. Have two slots for holding results preventing them from deterioration. Can be set to up to two different meals, but takes more time to produce than tap.</description>
@@ -1577,15 +1580,18 @@
 			<color>(255,255,255)</color>
 		</graphicData>
 		<tickerType>Normal</tickerType>
-		<designatorDropdown IsNull="True"/>
+		<designatorDropdown>VNPERP_NutrientPastePrinter_SET</designatorDropdown>
 		<statBases>
-			<MaxHitPoints>110</MaxHitPoints>
-			<WorkToBuild>700</WorkToBuild>
+			<MaxHitPoints>120</MaxHitPoints>
+			<WorkToBuild>1000</WorkToBuild>
 			<Mass>12</Mass>
 		</statBases>
 		<costList>
-			<Steel>20</Steel>
-			<ComponentIndustrial>1</ComponentIndustrial>
+			<Steel>50</Steel>
+			<ComponentIndustrial>2</ComponentIndustrial>
+			<Plasteel>15</Plasteel>
+			<ComponentSpacer>1</ComponentSpacer>
+			<Uranium>50</Uranium>
 		</costList>
 		<building>
 			<maxItemsInCell>2</maxItemsInCell>
@@ -1636,6 +1642,7 @@
 						<NutrientPasteCost>0.04</NutrientPasteCost>
 						<maxProduced>25</maxProduced>
 						<isAutoCaravan>true</isAutoCaravan>
+						<researchPrerequisite>VNPERPNutrientPasteTK</researchPrerequisite>
 					</li>
 				</options>
 			</li>
@@ -1644,10 +1651,9 @@
 			</li>
 			<li Class="CompProperties_Flickable"/>
 		</comps>
-		<constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+		<constructionSkillPrerequisite>10</constructionSkillPrerequisite>
 		<researchPrerequisites Inherit="False">
 			<li>VNPERPNutrientPasteT2</li>
-			<li>VNPERPNutrientPasteTK</li>
 			<li>VNPERPPortable</li>
 		</researchPrerequisites>
 	</ThingDef>

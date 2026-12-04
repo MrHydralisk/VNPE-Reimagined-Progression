@@ -190,11 +190,23 @@ namespace VNPEReimaginedProgression
             {
                 int indexSel = i;
                 NutrientPastePrinterOption option = Props.options[indexSel];
-                floatMenuOptions.Add(new FloatMenuOption($"{option.thingDef.LabelCap}: x{option.NutrientPasteCost:F2}", delegate
+                if (indexOld == indexSel)
                 {
-                    ProducedThings[slot] = indexSel;
-                },
-                option.thingDef));
+                    floatMenuOptions.Add(new FloatMenuOption($"{option.thingDef.LabelCap}: x{option.NutrientPasteCost:F2}", null, option.thingDef, mouseoverGuiAction: rect => TooltipHandler.TipRegion(rect, "ActiveQuests".Translate())));
+                    continue;
+                }
+                if (option.researchPrerequisite?.IsFinished ?? true)
+                {
+                    floatMenuOptions.Add(new FloatMenuOption($"{option.thingDef.LabelCap}: x{option.NutrientPasteCost:F2}", delegate
+                    {
+                        ProducedThings[slot] = indexSel;
+                    },
+                    option.thingDef));
+                }
+                else
+                {
+                    floatMenuOptions.Add(new FloatMenuOption($"{option.thingDef.LabelCap}: x{option.NutrientPasteCost:F2}", null, option.thingDef, mouseoverGuiAction: rect => TooltipHandler.TipRegion(rect, "UnlockedWith".Translate() + $" {option.researchPrerequisite.LabelCap}")));
+                }
             }
             floatMenuOptions.Add(new FloatMenuOption("DisabledCommand".Translate(), delegate
             {
