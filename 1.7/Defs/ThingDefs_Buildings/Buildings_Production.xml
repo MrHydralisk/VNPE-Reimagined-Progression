@@ -1636,6 +1636,7 @@
 				<options>
 					<li>
 						<thingDef>MealNutrientPaste</thingDef>
+						<isAutoCaravan>true</isAutoCaravan>
 					</li>
 					<li>
 						<thingDef>MealNutrientPaste1T</thingDef>

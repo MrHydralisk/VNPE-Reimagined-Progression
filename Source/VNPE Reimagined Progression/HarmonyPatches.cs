@@ -1,6 +1,7 @@
 ﻿using HarmonyLib;
 using PipeSystem;
 using RimWorld;
+using RimWorld.Planet;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -76,6 +77,8 @@ namespace VNPEReimaginedProgression
 
             val.Patch(AccessTools.Method(typeof(CompRegisterIngredients), "CompTickRare"), transpiler: new HarmonyMethod(patchType, "CRI_CompTickRare_Transpiler"));
             val.Patch(AccessTools.Method(typeof(CompConvertToThing), "OutputResource"), prefix: new HarmonyMethod(patchType, "CCTT_OutputResource_Prefix"));
+
+            val.Patch(AccessTools.Method(typeof(CaravanInventoryUtility), "TryGetBestFood"), postfix: new HarmonyMethod(patchType, "CIU_TryGetBestFood_Postfix"));
         }
 
         public static IEnumerable<CodeInstruction> BNG_Tick_Transpiler(IEnumerable<CodeInstruction> instructions, ILGenerator il)
@@ -476,6 +479,49 @@ namespace VNPEReimaginedProgression
                 return false;
             }
             return true;
+        }
+
+        public static void CIU_TryGetBestFood_Postfix(Caravan caravan, Pawn forPawn, ref Thing food, ref Pawn owner, ref bool __result)
+        {
+            VNPERPCaravanData data = VNPERPUtility.GetCaravanData(caravan);
+            if (data == null || data.Printers.Count == 0)
+            {
+                return;
+            }
+            float bestScore = float.MinValue;
+            if (__result && food != null)
+            {
+                bestScore = CaravanPawnsNeedsUtility.GetFoodScore(food, forPawn);
+            }
+            NutrientPastePrinterOption bestOption = null;
+            foreach (NutrientPastePrinterOption option in data.availableOptions)
+            {
+                ThingDef candidateDef = option.thingDef;
+                if (CaravanPawnsNeedsUtility.CanEatForNutritionNow(candidateDef, forPawn))
+                {
+                    float foodScore = CaravanPawnsNeedsUtility.GetFoodScore(candidateDef, forPawn, candidateDef.GetStatValueAbstract(StatDefOf.Nutrition));
+                    if (bestOption == null || foodScore > bestScore)
+                    {
+                        bestOption = option;
+                        bestScore = foodScore;
+                    }
+                }
+            }
+            if (bestOption != null)
+            {
+                Thing printedFood = CompNutrientPastePrinter.TryFeed(forPawn, bestOption, data);
+                if (printedFood != null)
+                {
+                    food = printedFood;
+                    Thing printer = data.Printers.FirstOrDefault().parent;
+                    if (printer.ParentHolder is MinifiedThing minified)
+                    {
+                        printer = minified;
+                    }
+                    owner = CaravanInventoryUtility.GetOwnerOf(caravan, printer);
+                    __result = true;
+                }
+            }
         }
     }
 }
