@@ -250,7 +250,7 @@
 			</li>
 			<li Class="VNPE.CompProperties_RegisterIngredients"/>
 		</comps>
-		<constructionSkillPrerequisite>12</constructionSkillPrerequisite>
+		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
 		<researchPrerequisites>
 			<li>VNPERPPortable</li>
 		</researchPrerequisites>
