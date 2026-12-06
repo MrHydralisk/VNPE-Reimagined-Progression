@@ -9,5 +9,10 @@
 
 	<VNPERP_NutrientPasteFilter.label>Фильтр питательной пасты</VNPERP_NutrientPasteFilter.label>
 	<VNPERP_NutrientPasteFilter.description>Прибор, разработанный для изоляции конкретного ингредиента из питательной пасты и последующего уничтожения этой изолированной порции путём сжигания..</VNPERP_NutrientPasteFilter.description>
+	
+	<VNPERP_WallNutrientPasteSprinkler.label>настенный разбрызгиватель питательной пастой</VNPERP_WallNutrientPasteSprinkler.label>
+	<VNPERP_WallNutrientPasteSprinkler.description>Автоматическое устройство пожаротушения, подключённое к трубам с питательной пастой. Выстреливает по дуге сгустками густой пасты по ближайшему огню, подавляя пламя ценой запасов пасты и чистоты пола.</VNPERP_WallNutrientPasteSprinkler.description>
+	<VNPERP_NutrientPasteSpurtExtinguish.label>сгусток питательной пасты</VNPERP_NutrientPasteSpurtExtinguish.label>
+
 
 </Defs>

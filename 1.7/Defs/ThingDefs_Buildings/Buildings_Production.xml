@@ -444,7 +444,7 @@
 	<ThingDef ParentName="VNPE_NutrientPasteGrinderShelf">
 		<defName>VNPERP_NutrientPasteGrinderShelfPortable</defName>
 		<label>portable high tech mini nutrient paste grinder shelf</label>
-		<description>A portable shelf version of high tech machine that synthesizes edible nutrient paste from organic feedstocks placed in adjacent hoppers. It consumes less ingredients and time than any other meal production method - but nobody likes eating nutrient paste. Accepts raw food, but not rough plant matter like hay. It does not actually dispense the nutrient paste, but it allows it to be pumped into vats and dispensers in the network. It can work with 1 input of food at the same time, but slower than other version.</description>
+		<description>A portable shelf version of high tech machine that synthesizes edible nutrient paste from organic feedstocks placed in adjacent hoppers. It consumes less ingredients and time than any other meal production method - but nobody likes eating nutrient paste. Accepts raw food, but not rough plant matter like hay. It does not actually dispense the nutrient paste, but it allows it to be pumped into vats and dispensers in the network. It has an internal power source and is lightweight. It can work with 1 input of food at the same time, but slower than other version.</description>
 		<graphicData>
 			<texPath>Things/Building/GrinderShelf/NutrientPasteGrinderShelfMini</texPath>
 			<drawSize>(2,2)</drawSize>
@@ -1578,7 +1578,7 @@
 	<ThingDef Name="VNPERP_NutrientPastePrinter" ParentName="VNPE_NutrientPasteFeeder">
 		<defName>VNPERP_NutrientPastePrinter</defName>
 		<label>nutrient paste printer</label>
-		<description>A portable storage basin capable of producing variety of nutrient paste meals from the vats. Have two slots for holding results preventing them from deterioration. Can be set to up to two different meals, but takes more time to produce than tap.</description>
+		<description>A portable storage basin capable of producing variety of nutrient paste meals from the vats. Have two slots for holding results preventing them from deterioration. Can be set to up to two different meals, but takes more time to produce than tap. It has an internal power source and is lightweight.</description>
 		<graphicData>
 			<texPath>Things/Building/Printer/NutrientPastePrinter</texPath>
 			<color>(255,255,255)</color>

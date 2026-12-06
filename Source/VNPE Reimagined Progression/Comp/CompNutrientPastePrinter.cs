@@ -24,6 +24,10 @@ namespace VNPEReimaginedProgression
         public List<int> ProducedThings => producedThings;
         protected List<int> producedThings = [-1, -1];
 
+        public int targetPercent = 5;
+        public static readonly Texture2D less = ContentFinder<Texture2D>.Get("UI/PS_Less");
+        public static readonly Texture2D plus = ContentFinder<Texture2D>.Get("UI/PS_Plus");
+
         public int tickNextProduction = -1;
         public int MaxCapacity => parent.def.building.maxItemsInCell;
 
@@ -79,7 +83,7 @@ namespace VNPEReimaginedProgression
                 for (int i = 0; i < helfThings.Count && canProduce > 0; i++)
                 {
                     Thing heldThing = helfThings[i];
-                    int missing = heldThing.def.stackLimit - heldThing.stackCount;
+                    int missing = Mathf.RoundToInt(heldThing.def.stackLimit * (targetPercent / 10f)) - heldThing.stackCount;
                     if (heldThing.def == option.thingDef && missing > 0)
                     {
                         Thing thing = ThingMaker.MakeThing(option.thingDef);
@@ -99,7 +103,7 @@ namespace VNPEReimaginedProgression
                 for (int i = 0; i < freeSlots && canProduce > 0; i++)
                 {
                     Thing thing = ThingMaker.MakeThing(option.thingDef);
-                    int canAdd = Math.Min(canProduce, thing.def.stackLimit);
+                    int canAdd = Math.Min(canProduce, Mathf.RoundToInt(thing.def.stackLimit * (targetPercent / 10f)));
                     thing.stackCount = canAdd;
                     consumed += canAdd;
                     canProduce -= canAdd;
@@ -151,6 +155,26 @@ namespace VNPEReimaginedProgression
             {
                 yield return gizmo;
             }
+            yield return new Command_Action
+            {
+                action = () =>
+                {
+                    targetPercent = Math.Max(0, targetPercent - 1);
+                },
+                defaultLabel = "PipeSystem_DecreaseStack".Translate(),
+                defaultDesc = "PipeSystem_DecreaseStackDesc".Translate(),
+                icon = less
+            };
+            yield return new Command_Action
+            {
+                action = () =>
+                {
+                    targetPercent = Math.Min(10, targetPercent + 1);
+                },
+                defaultLabel = "PipeSystem_AugmentStack".Translate(),
+                defaultDesc = "PipeSystem_AugmentStackDesc".Translate(),
+                icon = plus
+            };
             yield return new Command_Action
             {
                 action = delegate
@@ -235,6 +259,7 @@ namespace VNPEReimaginedProgression
                 slots.Add("DisabledCommand".Translate());
             }
             inspectStrings.Add("VNPEReimaginedProgression.Printer.InspectString.Setting".Translate(string.Join(", ", slots)));
+            inspectStrings.Add("PipeSystem_AmountOut".Translate((targetPercent / 10f).ToStringPercent()));
             if (!str.NullOrEmpty())
             {
                 inspectStrings.Add(str);
@@ -251,6 +276,7 @@ namespace VNPEReimaginedProgression
                 producedThings = [-1, -1];
             }
             Scribe_Values.Look(ref tickNextProduction, "tickNextProduction", -1);
+            Scribe_Values.Look(ref targetPercent, "targetPercent", 5);
         }
 
         public static Thing TryFeed(Pawn pawn, NutrientPastePrinterOption option, VNPERPCaravanData data)
