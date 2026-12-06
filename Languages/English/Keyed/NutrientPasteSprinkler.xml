@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	
+	<VNPEReimaginedProgression.Sprinkler.InspectString.Active>Extinguishing fire.</VNPEReimaginedProgression.Sprinkler.InspectString.Active>
+	<VNPEReimaginedProgression.Sprinkler.InspectString.Scan>Scanning for fire.</VNPEReimaginedProgression.Sprinkler.InspectString.Scan>
+	<VNPEReimaginedProgression.Sprinkler.InspectString.Empty>Out of paste. Requires at least {0} in storage.</VNPEReimaginedProgression.Sprinkler.InspectString.Empty>
+	
+	<VNPEReimaginedProgression.Sprinkler.Message.Activated>Fire suppression activated.</VNPEReimaginedProgression.Sprinkler.Message.Activated>
+
+</LanguageData>

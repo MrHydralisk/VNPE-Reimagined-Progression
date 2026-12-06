@@ -4,5 +4,6 @@
 	<VNPEReimaginedProgression.Settings.Title>VNPE Reimagined Progression</VNPEReimaginedProgression.Settings.Title>
 	
 	<VNPEReimaginedProgression.Settings.PatchCaravanPaste>Enable Caravan patches. (Can be disabled in case of compatability issues with other mod, but it will prevent portable printer and grinder from providing paste to caravan pawns. Require game restart.)</VNPEReimaginedProgression.Settings.PatchCaravanPaste>
+	<VNPEReimaginedProgression.Settings.SprinklerActivated>Display notification about nutrient paste sprinkler activation.</VNPEReimaginedProgression.Settings.SprinklerActivated>
 	
 </LanguageData>

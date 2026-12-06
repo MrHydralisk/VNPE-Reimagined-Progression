@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<ThingDef ParentName="BaseBullet">
+		<defName>VNPERP_NutrientPasteSpurtExtinguish</defName>
+		<label>nutrient paste spurt</label>
+		<thingClass>VNPEReimaginedProgression.Projectile_PasteSpurt</thingClass>
+		<graphicData>
+			<texPath>Things/Projectile/FoamLong/Foam</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<color>(140, 158, 115)</color>
+			<drawSize>(0.7, 0.7)</drawSize>
+		</graphicData>
+		<projectile>
+			<damageDef>Extinguish</damageDef>
+			<damageAmountBase>150</damageAmountBase>
+			<speed>18</speed>
+			<arcHeightFactor>0.35</arcHeightFactor>
+			<shadowSize>0.3</shadowSize>
+			<flyOverhead>false</flyOverhead>
+			<soundImpact>DispensePaste</soundImpact>
+    <postExplosionSpawnThingDef>VNPE_Filth_Paste</postExplosionSpawnThingDef>
+		</projectile>
+	</ThingDef>
+  
+</Defs>

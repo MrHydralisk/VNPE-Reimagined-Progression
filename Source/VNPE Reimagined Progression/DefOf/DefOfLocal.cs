@@ -9,5 +9,6 @@ namespace VNPEReimaginedProgression
     {
         public static PipeNetDef VNPE_NutrientPasteNet;
         public static ThingDef RawBerries;
+        public static ThingDef VNPERP_WallNutrientPasteSprinkler;
     }
 }

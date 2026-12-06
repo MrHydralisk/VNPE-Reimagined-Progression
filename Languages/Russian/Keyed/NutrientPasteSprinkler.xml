@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	
+	<VNPEReimaginedProgression.Sprinkler.InspectString.Active>Тушение пожара.</VNPEReimaginedProgression.Sprinkler.InspectString.Active>
+	<VNPEReimaginedProgression.Sprinkler.InspectString.Scan>Поиск возгораний.</VNPEReimaginedProgression.Sprinkler.InspectString.Scan>
+	<VNPEReimaginedProgression.Sprinkler.InspectString.Empty>Нет пасты. Требуется минимум {0} в резервуаре.</VNPEReimaginedProgression.Sprinkler.InspectString.Empty>
+
+	<VNPEReimaginedProgression.Sprinkler.Message.Activated>Активировано пожаротушение.</VNPEReimaginedProgression.Sprinkler.Message.Activated>
+
+
+</LanguageData>

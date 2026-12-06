@@ -138,6 +138,10 @@ namespace VNPEReimaginedProgression
                         list[i].Notify_ColorChanged();
                     }
                 }
+                foreach (Thing thing in map.listerThings.ThingsOfDef(DefOfLocal.VNPERP_WallNutrientPasteSprinkler))
+                {
+                    thing.TryGetComp<CompNutrientPasteSprinkler>()?.Notify_RoomShapeChanged();
+                }
             }
         }
 

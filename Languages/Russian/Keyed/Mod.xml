@@ -2,5 +2,6 @@
 <LanguageData>
 	
 	<VNPEReimaginedProgression.Settings.PatchCaravanPaste>Включить патчи для караванов. (Можно отключить в случае проблем с совместимостью с другими модами, но это не позволит переносному принтеру и измельчителю обеспечивать питательной пастой пешек в караване. Требуется перезапуск игры.)</VNPEReimaginedProgression.Settings.PatchCaravanPaste>
+	<VNPEReimaginedProgression.Settings.SprinklerActivated>Отображать уведомление об активации разбрызгивателей пасты.</VNPEReimaginedProgression.Settings.SprinklerActivated>
 	
 </LanguageData>

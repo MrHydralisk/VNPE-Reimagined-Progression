@@ -25,6 +25,7 @@ namespace VNPEReimaginedProgression
             options.maxOneColumn = true;
             options.Begin(rect);
             options.CheckboxLabeled("VNPEReimaginedProgression.Settings.PatchCaravanPaste".Translate().RawText, ref Settings.PatchCaravanPaste);
+            options.CheckboxLabeled("VNPEReimaginedProgression.Settings.SprinklerActivated".Translate().RawText, ref Settings.SprinklerActivated);
             prevHeight = options.CurHeight;
             options.End();
             Widgets.EndScrollView();

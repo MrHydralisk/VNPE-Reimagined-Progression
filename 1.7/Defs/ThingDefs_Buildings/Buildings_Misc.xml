@@ -198,5 +198,91 @@
 			<li>VNPERPNutrientPasteFilter</li>
 		</researchPrerequisites>
 	</ThingDef>
+	
+	
+	
+	<ThingDef ParentName="BuildingBase">
+		<defName>VNPERP_WallNutrientPasteSprinkler</defName>
+		<label>wall nutrient paste sprinkler</label>
+		<description>An automated fire-suppression nozzle plumbed directly into nutrient paste pipes. It fires arcing spurt of thick paste at nearby flames, extinguishing them at the cost of stored paste and a messy floor.</description>
+		<graphicData>
+			<texPath>Things/Building/PasteSprinkler/PasteSprinkler</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<shaderType>CutoutComplex</shaderType>
+			<color>(127, 138, 108)</color>
+			<drawOffsetNorth>(0,0,0.78)</drawOffsetNorth>
+			<drawOffsetSouth>(0,0,-0.41)</drawOffsetSouth>
+			<drawOffsetWest>(-0.61,0,0)</drawOffsetWest>
+			<drawOffsetEast>(0.61,0,0)</drawOffsetEast>
+			<damageData>
+				<enabled>false</enabled>
+			</damageData>
+		</graphicData>
+		<uiIconScale>1.5</uiIconScale>
+		<altitudeLayer>BuildingOnTop</altitudeLayer>
+		<tickerType>Normal</tickerType>
+		<passability>Standable</passability>
+		<selectable>true</selectable>
+		<fillPercent>0.20</fillPercent>
+		<pathCost>0</pathCost>
+		<leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+		<soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+		<rotatable>true</rotatable>
+		<designationCategory>VCHE_PipeNetworks</designationCategory>
+		<overrideMinifiedRot>North</overrideMinifiedRot>
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<thingCategories>
+			<li>BuildingsMisc</li>
+		</thingCategories>
+		<statBases>
+			<MaxHitPoints>75</MaxHitPoints>
+			<WorkToBuild>4000</WorkToBuild>
+			<Mass>5</Mass>
+			<Flammability>0</Flammability>
+		</statBases>
+		<costList>
+			<Steel>75</Steel>
+			<Plasteel>15</Plasteel>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<specialDisplayRadius>9.9</specialDisplayRadius>
+		<passability>Standable</passability>
+		<noRightClickDraftAttack>true</noRightClickDraftAttack>
+		<terrainAffordanceNeeded IsNull="True"/>
+		<building>
+			<isEdifice>false</isEdifice>
+			<isAttachment>true</isAttachment>
+			<ai_chillDestination>false</ai_chillDestination>
+			<paintable>true</paintable>
+			<soundDispense>DispensePaste</soundDispense>
+		</building>
+		<placeWorkers>
+			<li>PlaceWorker_AttachedToWall</li>
+		</placeWorkers>
+		<drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+		<comps>
+			<li Class="VNPEReimaginedProgression.CompProperties_NutrientPasteSprinkler">
+				<radius>9.9</radius>
+				<pastePerShot>1.0</pastePerShot>
+				<ticksBetweenShots>30</ticksBetweenShots>
+				<ticksBetweenScan>250</ticksBetweenScan>
+				<projectile>VNPERP_NutrientPasteSpurtExtinguish</projectile>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>100</basePowerConsumption>
+				<idlePowerDraw>15</idlePowerDraw>
+			</li>
+			<li Class="PipeSystem.CompProperties_Resource">
+				<pipeNet>VNPE_NutrientPasteNet</pipeNet>
+			</li>
+		</comps>
+		<researchPrerequisites>
+			<li>VNPERPNutrientPasteT2</li>
+			<li>Firefoam</li>
+		</researchPrerequisites>
+		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+	</ThingDef>
 
 </Defs>
