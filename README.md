@@ -20,6 +20,10 @@ For the reference things from Rimworld and VNPE shown below alongside content of
 ![Text](/Mod%20Page/Images/Content/VNPERPDesc2.png)
 Grinders types with improved speed of convertion raw food into paste. Smaller versions of Grinders for higher space-efficiency.
 
+### Grinder shelfs
+![Text](/Mod%20Page/Images/Content/VNPERPDesc9.png)
+Grinders combined with hopper shelf for higher space-efficiency at the cost of speed. Portable version that can be taken anywhere without need for power.
+
 ### Taps
 ![Text](/Mod%20Page/Images/Content/VNPERPDesc3.png)
 Taps for new paste meals.
@@ -46,6 +50,14 @@ Hopper that prevent deterioration of raw food and with increased stacks capacity
 Device for suppression of pawn hunger. Intended for actively keeping defence lines from dying of hunger. Portable version that can be taken anywhere without need for power.
 Paste processors that automatically convert liquid paste into cubes, packaged packs and chemfuel.
 Paste filter for removing ingredients from paste net at the cost of stored paste portion.
+Portable paste printer that can be taken anywhere without need for power.
+Use excess of paste to extinguish fires with new paste sprinklers that can be installed on walls.
+
+### Caravan utility
+Bring portable grinder, printer and vat with you on your trips.
+Portable grinder will automatically grind raw food from caravan inventory and store paste into portable vats.
+Pawns can eat paste meals provided by printer that will consume paste from portable vats.
+Works on world map, but can be disabled in setting, if want to keep it only as deployable on generated maps.
 
 ## Links
 
@@ -57,7 +69,7 @@ Paste filter for removing ingredients from paste net at the cost of stored paste
 
 Should have no compatibility issues with other mods, unless Vanilla Nutrient Paste Expanded have.
 
-Add refridgerated versions of feeder and hopper, if Simple Utilites: Fridge mod installed.
+Add refridgerated versions of feeder, hopper and printer, if Simple Utilites: Fridge mod installed.
 
 **This mod is an unofficial addition for Vanilla Nutrient Paste Expanded.**
 
